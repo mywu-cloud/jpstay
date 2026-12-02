@@ -330,6 +330,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 .hotel-info .review .score{font-size:15px;font-weight:700}
 .hotel-info .review .cnt{font-weight:500;opacity:.8;font-size:12.5px}
 .access{font-size:13px;color:var(--ink-mute);line-height:1.6;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plan{font-size:12.5px;color:var(--ink-soft);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .map-link{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap}
 .map-link:hover{text-decoration:underline}
 .price-note{font-size:12px;color:var(--ink-mute);text-align:right;font-family:var(--sans);margin-top:4px;line-height:1.5}
@@ -533,7 +534,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
   }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
   // 樂天偶有 ¥1 之類的佔位價，低於 ¥500 視為無效，改顯示「見訂房頁」
-  function priceOf(h) { var v = Number(h.hotelMinCharge) || 0; return v >= 500 ? v : 0; }
+  function priceOf(h) { var v = Number(h._price) || Number(h.hotelMinCharge) || 0; return v >= 500 ? v : 0; }
   function yen(n) { return "¥" + Number(n).toLocaleString("ja-JP"); }
   function fmt(d) {
     var y = d.getFullYear(), m = ("0" + (d.getMonth() + 1)).slice(-2), dd = ("0" + d.getDate()).slice(-2);
@@ -822,6 +823,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
       var review = h.reviewAverage ? '<span class="review"><span class="score">★ ' + Number(h.reviewAverage).toFixed(2) + '</span><span class="cnt">' + Number(h.reviewCount || 0).toLocaleString() + " 則評論</span></span>" : "";
       var station = h.nearestStation ? '<span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>' + esc(norm(h.nearestStation)) + "站</span>" : "";
       var access = h.access ? '<p class="access">' + esc(norm(h.access)) + "</p>" : "";
+      if (h._plan) access += '<p class="plan">最便宜方案：' + esc(norm(h._plan)) + "</p>";
       var bUrl = bookingUrl(name, c.areaLabel, c.checkin, c.checkout, c.adults, c.rooms, c.children, "");
       var rUrl = safeUrl(h._reserveUrl || h.hotelInformationUrl) || "#";
       return '<article class="hotel-card' + (isCheap ? " cheapest" : "") + '">' +
@@ -890,13 +892,30 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
       }
       var hotels = (data.hotels || []).map(function (h) {
         var basic = h.hotel[0].hotelBasicInfo;
-        var roomBlock = h.hotel.find(function (b) { return b.roomInfo; });
-        var reserveUrl = null;
-        if (roomBlock && roomBlock.roomInfo && roomBlock.roomInfo[0] && roomBlock.roomInfo[0].roomBasicInfo) reserveUrl = roomBlock.roomInfo[0].roomBasicInfo.reserveUrl;
-        basic._reserveUrl = reserveUrl;
+        // hotelMinCharge 是飯店「平時」最低價，與查詢日期、價格條件無關；
+        // 真正符合條件的價格在各方案的 dailyCharge（入住日的每人價格），取最便宜的方案顯示
+        var best = null;
+        h.hotel.forEach(function (b) {
+          var list = b.roomInfo || [], room = null;
+          list.forEach(function (r) {
+            if (r.roomBasicInfo) room = r.roomBasicInfo;
+            else if (r.dailyCharge && room) {
+              var dc = r.dailyCharge;
+              var pp = dc.total ? Math.round(dc.total / Math.max(1, +adults)) : (dc.chargeFlag === 1 ? Math.round((dc.rakutenCharge || 0) * (+rooms || 1) / Math.max(1, +adults)) : dc.rakutenCharge);
+              if (pp && (!best || pp < best.pp)) best = { pp: pp, url: room.reserveUrl, plan: room.planName, room: room.roomName };
+              room = null;
+            }
+          });
+        });
+        basic._price = best ? best.pp : 0;
+        basic._plan = best ? best.plan : "";
+        basic._reserveUrl = best ? best.url : null;
         return basic;
       });
       if (minStar) hotels = hotels.filter(function (h) { return (h.reviewAverage || 0) >= Number(minStar); });
+      // 價格條件再於瀏覽器端核對一次（以方案實際價格為準）
+      if (minPrice) hotels = hotels.filter(function (h) { return !h._price || h._price >= +minPrice; });
+      if (maxPrice) hotels = hotels.filter(function (h) { return !h._price || h._price <= +maxPrice; });
       if (!hotels.length) return showEmpty("此條件下沒有空房", "試試放寬預算、星等或設施條件，或更換日期。");
 
       lastHotels = hotels;
