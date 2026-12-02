@@ -2,358 +2,319 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>旅宿 — 日本住宿比價</title>
+<meta name="description" content="輸入地區、日期與人數，即時查詢樂天旅行的日本飯店、旅館空房與價格，並一鍵比較 Booking.com。">
+<meta name="theme-color" content="#1B3350">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B3350'/%3E%3Cpath d='M12 20h40M16 27h32M22 20v30M42 20v30' stroke='%23E0553F' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root {
---washi: #F6F1E7;
---washi-deep: #EDE5D3;
---ink: #1E2A32;
---ink-soft: #4A5A63;
---aizome: #2B4C6F;
---aizome-deep: #1B3350;
---torii: #B23A2E;
---torii-deep: #8F2C22;
---gold: #A9803D;
---line: #D9CEB8;
---card: #FFFDF8;
---shadow: 0 6px 24px rgba(30,42,50,0.08);
---radius: 2px;
+/* =========================================================
+   旅宿 JAPAN STAY — Design v2（藍染 × 鳥居朱 × 和紙）
+   ========================================================= */
+:root{
+  --washi:#F7F3EB;--washi-deep:#EEE7D8;--paper:#FFFDF9;
+  --ink:#16222B;--ink-soft:#4E5D66;--ink-mute:#8A969C;
+  --aizome:#2B4C6F;--aizome-deep:#16304D;--aizome-night:#0F2238;--aizome-light:#E8EEF5;
+  --torii:#C23B2C;--torii-deep:#9A2B1F;--torii-light:#FBECE8;
+  --gold:#B08A45;--gold-light:#F6EEDC;
+  --line:#E3D9C6;--line-soft:#EEE7DA;
+  --card:#FFFDF9;
+  --shadow:0 1px 2px rgba(22,34,43,.05),0 12px 32px -14px rgba(22,34,43,.22);
+  --shadow-lg:0 2px 6px rgba(22,34,43,.06),0 30px 60px -20px rgba(15,34,56,.4);
+  --radius:16px;--radius-sm:11px;
+  --sans:"Noto Sans TC","Noto Sans CJK TC","Hiragino Sans","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Noto Serif CJK TC","Hiragino Mincho ProN","PMingLiU",serif;
+  --num:"Outfit","Noto Sans TC",sans-serif;
 }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--washi);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:rgba(43,76,111,.18)}
+:focus-visible{outline:2px solid var(--aizome);outline-offset:2px}
+.sans{font-family:var(--sans)}
 
-* { box-sizing: border-box; }
+/* ---------- Top bar ---------- */
+.topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px max(20px,calc((100vw - 1120px)/2))}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:900;font-size:18px;letter-spacing:.08em}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--torii);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(194,59,44,.9)}
+.brand small{display:block;font-family:var(--num);font-weight:600;font-size:10.5px;letter-spacing:.32em;opacity:.65;line-height:1}
+.topbar-links{display:flex;gap:6px}
+.topbar-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);transition:background .15s}
+.topbar-links a:hover{background:rgba(255,255,255,.12);color:#fff}
 
-body {
-margin: 0;
-background: var(--washi);
-color: var(--ink);
-font-family: "Helvetica Neue", "Noto Serif TC", "Hiragino Mincho ProN", serif;
-line-height: 1.7;
-}
+/* ---------- Hero ---------- */
+header.hero{position:relative;overflow:hidden;color:var(--washi);text-align:left;padding:120px max(20px,calc((100vw - 1120px)/2)) 150px;
+  background:
+    radial-gradient(900px 420px at 88% 10%,rgba(224,85,63,.20),transparent 60%),
+    radial-gradient(700px 400px at 0% 100%,rgba(255,255,255,.06),transparent 60%),
+    linear-gradient(160deg,var(--aizome-night) 0%,var(--aizome-deep) 45%,var(--aizome) 100%)}
+header.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;opacity:.16;
+  background-image:radial-gradient(circle at 20px 40px,transparent 0 13px,#fff 13px 14.5px,transparent 15px 19px,#fff 19px 20.5px,transparent 21px 25px,#fff 25px 26.5px,transparent 27px);
+  background-size:40px 20px;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+.hero-art{position:absolute;right:max(0px,calc((100vw - 1180px)/2));bottom:40px;width:520px;max-width:46vw;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:620px}
+header.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--num);font-weight:600;letter-spacing:.4em;font-size:12.5px;opacity:1;color:rgba(255,255,255,.7);margin-bottom:18px}
+header.hero .eyebrow::before{content:"";width:28px;height:1.5px;background:var(--torii)}
+header.hero h1{font-family:var(--serif);font-size:clamp(34px,5.6vw,60px);line-height:1.18;margin:0 0 16px;font-weight:900;letter-spacing:.06em;color:#fff}
+header.hero h1 em{font-style:normal;color:#F2B8A9}
+header.hero p{font-size:16px;opacity:.82;max-width:520px;margin:0;line-height:1.8}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-chips span{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9);backdrop-filter:blur(4px)}
+.hero-chips svg{width:14px;height:14px;color:#9FD3B4}
+.seigaiha{display:none}
 
-.sans { font-family: "Helvetica Neue", "Noto Sans TC", "Hiragino Sans", sans-serif; }
+/* ---------- Layout ---------- */
+main{max-width:1120px;margin:-104px auto 0;padding:0 20px 72px;position:relative;z-index:2}
 
-/* ---------- Seigaiha divider ---------- */
-.seigaiha {
-height: 22px;
-background-image: radial-gradient(circle at 10px 22px, transparent 0 9px, var(--aizome) 9px 10px, transparent 10px);
-background-size: 20px 20px;
-background-position: 0 0;
-opacity: 0.55;
-}
+/* Search panel */
+section.panel{background:var(--paper);border:1px solid rgba(227,217,198,.8);border-radius:22px;padding:26px 28px 24px;margin-bottom:18px;box-shadow:var(--shadow-lg)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.panel-title{font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.04em;display:flex;align-items:center;gap:10px;margin:0}
+.panel-title .seal{width:30px;height:30px;border-radius:8px;background:var(--torii-light);color:var(--torii);display:flex;align-items:center;justify-content:center}
+.panel-title .seal svg{width:17px;height:17px}
+section.panel .desc,details.panel .desc{font-size:13.5px;color:var(--ink-soft);margin:0 0 18px;line-height:1.75}
+.desc-toggle{font-size:13px;color:var(--aizome);background:none;border:none;cursor:pointer;padding:4px 0;font-family:inherit}
 
-header.hero {
-background: linear-gradient(180deg, var(--aizome-deep) 0%, var(--aizome) 100%);
-color: var(--washi);
-padding: 56px 24px 40px;
-text-align: center;
-position: relative;
-}
-header.hero .eyebrow {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-letter-spacing: 0.35em;
-font-size: 14px;
-opacity: 0.75;
-margin-bottom: 14px;
-}
-header.hero h1 {
-font-size: 40px;
-margin: 0 0 12px;
-font-weight: 600;
-letter-spacing: 0.06em;
-}
-header.hero p {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-opacity: 0.85;
-max-width: 560px;
-margin: 0 auto;
-}
+.field-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px 14px}
+.f-area{grid-column:span 6}.f-date{grid-column:span 3}
+.f-num{grid-column:span 2}.f-price{grid-column:span 3}
+.field{position:relative}
+label{font-size:12.5px;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:7px;letter-spacing:.04em}
+.input-wrap{position:relative}
+.input-wrap > svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--aizome);opacity:.75;pointer-events:none}
+.input-wrap > svg ~ input{padding-left:42px}
+input,select{width:100%;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#fff;font-family:var(--sans);font-size:15.5px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+input[type=date]{font-family:var(--num);font-weight:500;letter-spacing:.02em}
+input[type=number]{font-family:var(--num);font-weight:600}
+input::placeholder{color:#A9B1B5;font-weight:400;font-family:var(--sans)}
+select{padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238A969C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+input:hover,select:hover{border-color:#CDBFA5}
+input:focus,select:focus{outline:none;border-color:var(--aizome);box-shadow:0 0 0 4px rgba(43,76,111,.13)}
+#areaInput{font-weight:700}
 
-main {
-max-width: 920px;
-margin: 0 auto;
-padding: 40px 20px 80px;
-}
+.quick-areas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.quick-areas > span{font-size:12px;color:var(--ink-mute);margin-right:2px}
+.quick-areas button{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--washi);color:var(--ink-soft);font-size:12.5px;font-family:inherit;cursor:pointer;transition:all .15s}
+.quick-areas button:hover{border-color:var(--aizome);color:var(--aizome);background:var(--aizome-light)}
 
-section.panel {
-background: var(--card);
-border: 1px solid var(--line);
-border-radius: var(--radius);
-padding: 28px 26px;
-margin-bottom: 28px;
-box-shadow: var(--shadow);
-}
+.search-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.search-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-mute)}
+.search-meta svg{width:16px;height:16px;color:#2E9C6A}
 
-section.panel h2 {
-font-size: 18px;
-margin: 0 0 6px;
-display: flex;
-align-items: baseline;
-gap: 10px;
-}
-section.panel h2 .num {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-color: var(--gold);
-letter-spacing: 0.1em;
-}
-section.panel .desc {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-color: var(--ink-soft);
-margin-bottom: 20px;
-}
+.btn{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.06em;border:none;border-radius:999px;height:54px;padding:0 34px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-primary{background:linear-gradient(135deg,#D44A39,var(--torii-deep));color:#fff;box-shadow:0 14px 28px -12px rgba(194,59,44,.85)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px rgba(194,59,44,.9)}
+.btn-primary:disabled{background:#C9B79E;box-shadow:none;cursor:wait;transform:none}
+.btn-primary:disabled::before{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-ghost{background:transparent;border:1px solid var(--aizome);color:var(--aizome)}
+.btn-ghost:hover{background:var(--aizome);color:#fff}
 
-.field-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-gap: 16px;
-}
+.status{font-size:14px;color:var(--ink-soft);margin-top:12px;min-height:0;display:flex;align-items:center;gap:8px}
+.status:empty{margin:0}
+.status:not(:empty)::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.status.error{color:var(--torii-deep);background:var(--torii-light);padding:10px 14px;border-radius:10px}
+.status.error::before{background:var(--torii)}
 
-label {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-color: var(--ink-soft);
-display: block;
-margin-bottom: 6px;
-}
+/* Advanced filters */
+details.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:0;margin-bottom:28px;box-shadow:var(--shadow);overflow:hidden}
+details.panel summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--ink);list-style:none;padding:16px 24px;display:flex;align-items:center;gap:10px;user-select:none}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary::before{content:"";width:30px;height:30px;border-radius:8px;flex-shrink:0;background:var(--aizome-light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232B4C6F' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center no-repeat}
+details.panel summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--ink-mute);border-bottom:2px solid var(--ink-mute);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+details.panel[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details.panel[open] summary{margin-bottom:0;border-bottom:1px solid var(--line-soft)}
+details.panel > :not(summary){margin-left:24px;margin-right:24px}
+details.panel > .desc{margin:16px 24px 18px}
+details.panel > .field-grid:last-child{margin-bottom:22px}
+#advancedFilters .field-grid > div{grid-column:span 4}
+.chip-grid{display:flex!important;flex-wrap:wrap;gap:8px!important}
+.chip-grid label.sans{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;margin:0;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;user-select:none;transition:all .15s;letter-spacing:0}
+.chip-grid label.sans:hover{border-color:var(--aizome)}
+.chip-grid label.sans input{position:absolute;opacity:0;width:0!important;height:0;margin:0!important}
+.chip-grid label.sans::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid #C8BBA3;background:#fff;transition:all .15s}
+.chip-grid label.sans:has(input:checked){background:var(--aizome);border-color:var(--aizome);color:#fff}
+.chip-grid label.sans:has(input:checked)::before{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232B4C6F' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center no-repeat}
+.chip-grid label.sans:has(input:focus-visible){outline:2px solid var(--aizome);outline-offset:2px}
 
-input, select {
-width: 100%;
-padding: 10px 12px;
-border: 1px solid var(--line);
-border-radius: var(--radius);
-background: var(--washi);
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-color: var(--ink);
-}
-input:focus, select:focus {
-outline: 2px solid var(--aizome);
-outline-offset: 1px;
-}
+/* Area autocomplete */
+.area-suggestions{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;max-height:300px;overflow-y:auto;z-index:20;box-shadow:var(--shadow-lg);padding:6px}
+.area-suggestions.open{display:block;animation:drop .15s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.area-suggestions div{padding:10px 12px 10px 38px;font-size:14.5px;cursor:pointer;border-radius:9px;position:relative;line-height:1.5}
+.area-suggestions div::before{content:"";position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);opacity:.6;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B4C6F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.area-suggestions div:hover{background:var(--aizome-light);color:var(--aizome-deep)}
 
-.btn {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-font-weight: 600;
-letter-spacing: 0.04em;
-border: none;
-border-radius: var(--radius);
-padding: 13px 26px;
-cursor: pointer;
-transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.btn-primary {
-background: var(--torii);
-color: #fff;
-}
-.btn-primary:hover { background: var(--torii-deep); transform: translateY(-1px); }
-.btn-primary:disabled { background: #C9B79E; cursor: not-allowed; transform: none; }
+/* ---------- Results ---------- */
+#resultsSection{scroll-margin-top:16px;animation:drop .3s ease}
+.results-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 16px;flex-wrap:wrap}
+.results-head h2{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.04em;margin:0;display:flex;align-items:center;gap:12px}
+.results-head h2::before{content:"";width:6px;height:26px;border-radius:3px;background:var(--torii)}
+.results-count{font-size:13.5px;color:var(--aizome);background:var(--aizome-light);padding:5px 14px;border-radius:999px;font-weight:700;font-family:var(--num)}
+.card-list{display:grid;grid-template-columns:1fr;gap:14px}
+.hotel-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-columns:220px 1fr auto;gap:22px;padding:14px;position:relative;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;animation:drop .35s ease both}
+.hotel-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#D6C7AB}
+.hotel-card:nth-child(2){animation-delay:.03s}.hotel-card:nth-child(3){animation-delay:.06s}.hotel-card:nth-child(4){animation-delay:.09s}.hotel-card:nth-child(5){animation-delay:.12s}
+.hotel-card.cheapest{border:1.5px solid var(--torii);background:linear-gradient(90deg,var(--paper),#FFF8F5)}
+.hotel-card .stamp{position:absolute;top:24px;left:24px;z-index:2;background:var(--torii);color:#fff;font-size:12.5px;font-weight:700;padding:5px 12px 5px 10px;border-radius:8px;letter-spacing:.08em;box-shadow:0 6px 14px -6px rgba(154,43,31,.9);display:flex;align-items:center;gap:5px}
+.hotel-card .stamp::before{content:"★";font-size:11px}
+.hotel-card img{width:220px;height:160px;object-fit:cover;border-radius:12px;background:var(--washi-deep);display:block}
+.hotel-info{min-width:0;padding:6px 0;display:flex;flex-direction:column}
+.hotel-info h3{margin:0 0 8px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.45;letter-spacing:.02em}
+.hotel-info .addr{font-size:13.5px;color:var(--ink-soft);margin-bottom:10px;padding-left:20px;position:relative;line-height:1.6}
+.hotel-info .addr::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;opacity:.65;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E5D66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.hotel-info .review{align-self:flex-start;font-family:var(--num);font-size:13.5px;font-weight:600;color:#8A6420;background:var(--gold-light);padding:4px 12px;border-radius:8px}
+.hotel-info .review:empty{display:none}
+.hotel-actions{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:12px;min-width:190px;padding:6px 6px 4px 22px;border-left:1px dashed var(--line)}
+.price{font-family:var(--num);font-size:30px;font-weight:700;color:var(--torii);line-height:1.1;text-align:right;letter-spacing:-.01em;margin-top:4px}
+.price small{font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--ink-mute);letter-spacing:.04em}
+.link-row{display:flex;flex-direction:column;gap:8px;width:100%}
+.link-row a{font-size:14px;font-weight:700;text-decoration:none;height:42px;padding:0 16px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.link-rakuten{background:var(--aizome);color:#fff;box-shadow:0 8px 18px -10px rgba(22,48,77,.9)}
+.link-rakuten:hover{background:var(--aizome-deep)}
+.link-rakuten::after{content:"→";transition:transform .15s}
+.link-rakuten:hover::after{transform:translateX(3px)}
+.link-booking{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.link-booking:hover{border-color:var(--aizome);color:var(--aizome)}
 
-.btn-ghost {
-background: transparent;
-border: 1px solid var(--aizome);
-color: var(--aizome);
-}
-.btn-ghost:hover { background: var(--aizome); color: #fff; }
+/* ---------- Footer ---------- */
+footer{max-width:1120px;margin:0 auto;padding:0 20px 56px;font-size:13.5px;color:var(--ink-soft)}
+footer .note{position:relative;border:1px solid var(--line);border-left:4px solid var(--gold);padding:16px 20px 16px 52px;background:var(--paper);border-radius:14px;line-height:1.85}
+footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px;height:22px;border-radius:50%;background:var(--gold-light);color:var(--gold);font-family:var(--serif);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.footer-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-mute);font-size:13px}
+.footer-bar b{font-family:var(--serif);color:var(--ink);letter-spacing:.06em}
+.footer-bar a{color:var(--ink-soft);text-decoration:none}
+.footer-bar a:hover{color:var(--torii)}
 
-.search-row {
-display: flex;
-justify-content: flex-end;
-margin-top: 20px;
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .f-area{grid-column:span 12}.f-date{grid-column:span 6}
+  .f-num{grid-column:span 4}.f-price{grid-column:span 6}
+  .hero-art{opacity:.35}
+  .hotel-card{grid-template-columns:180px 1fr;gap:18px}
+  .hotel-card img{width:180px;height:140px}
+  .hotel-actions{grid-column:1/-1;flex-direction:row;align-items:center;border-left:none;border-top:1px dashed var(--line);padding:12px 4px 2px}
+  .price{text-align:left;margin:0}
+  .link-row{flex-direction:row;width:auto}
+  #advancedFilters .field-grid > div{grid-column:span 6}
 }
-
-.status {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-color: var(--ink-soft);
-margin-top: 14px;
-min-height: 18px;
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .topbar{padding:14px 16px}
+  .topbar-links{display:none}
+  header.hero{padding:84px 18px 124px}
+  .hero-art{display:none}
+  header.hero p{font-size:14.5px}
+  .hero-chips span{font-size:12px}
+  main{padding:0 12px 56px;margin-top:-96px}
+  section.panel{padding:20px 16px 18px;border-radius:20px}
+  .panel-title{font-size:19px}
+  .field-grid{gap:12px 10px}
+  .f-num{grid-column:span 4}
+  input,select{height:48px;font-size:16px}
+  input[type=date]{padding:0 10px;font-size:15px}
+  .search-row{flex-direction:column-reverse;align-items:stretch;gap:12px}
+  .btn{width:100%;height:54px}
+  .search-meta{justify-content:center}
+  details.panel summary{padding:14px 16px}
+  details.panel > :not(summary){margin-left:16px;margin-right:16px}
+  details.panel > .desc{margin:14px 16px 16px}
+  #advancedFilters .field-grid > div{grid-column:span 12}
+  .chip-grid label.sans{height:40px;padding:0 14px;font-size:13.5px}
+  .results-head h2{font-size:22px}
+  .hotel-card{grid-template-columns:1fr;gap:0;padding:0;overflow:hidden}
+  .hotel-card img{width:100%;height:auto;aspect-ratio:2/1;border-radius:0}
+  .hotel-card .stamp{top:12px;left:12px}
+  .hotel-info{padding:14px 16px 4px}
+  .hotel-info h3{font-size:17.5px}
+  .hotel-actions{padding:12px 16px 16px;flex-direction:column;align-items:stretch;gap:12px}
+  .price{font-size:26px;display:flex;align-items:baseline;gap:8px}
+  .price br{display:none}
+  .link-row{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  footer{padding:0 12px 44px}
+  footer .note{padding:14px 16px 14px 46px;font-size:13px}
+  footer .note::before{left:14px;top:15px}
+  .footer-bar{justify-content:center;text-align:center}
 }
-.status.error { color: var(--torii-deep); }
-
-.results-head {
-display: flex;
-justify-content: space-between;
-align-items: baseline;
-margin-bottom: 16px;
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-}
-.results-head h2 { font-family: "Helvetica Neue", "Noto Serif TC", serif; }
-.results-count { font-size: 14px; color: var(--ink-soft); }
-
-.card-list {
-display: flex;
-flex-direction: column;
-gap: 14px;
-}
-
-.hotel-card {
-background: var(--card);
-border: 1px solid var(--line);
-border-radius: var(--radius);
-display: grid;
-grid-template-columns: 140px 1fr auto;
-gap: 18px;
-padding: 16px;
-position: relative;
-box-shadow: var(--shadow);
-}
-.hotel-card.cheapest { border-color: var(--torii); }
-.hotel-card .stamp {
-position: absolute;
-top: -10px;
-left: 14px;
-background: var(--torii);
-color: #fff;
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-padding: 3px 10px;
-border-radius: 2px;
-letter-spacing: 0.05em;
-}
-.hotel-card img {
-width: 140px;
-height: 100px;
-object-fit: cover;
-border-radius: var(--radius);
-background: var(--washi-deep);
-}
-.hotel-info h3 {
-margin: 0 0 6px;
-font-size: 16px;
-}
-.hotel-info .addr {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-color: var(--ink-soft);
-margin-bottom: 6px;
-}
-.hotel-info .review {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-color: var(--gold);
-}
-.hotel-actions {
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: flex-end;
-gap: 8px;
-min-width: 150px;
-}
-.price {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 20px;
-font-weight: 700;
-color: var(--torii);
-}
-.price small {
-font-size: 14px;
-font-weight: 400;
-color: var(--ink-soft);
-}
-.link-row {
-display: flex;
-gap: 8px;
-}
-.link-row a {
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-text-decoration: none;
-padding: 7px 12px;
-border-radius: var(--radius);
-white-space: nowrap;
-}
-.link-rakuten { background: var(--aizome); color: #fff; }
-.link-rakuten:hover { background: var(--aizome-deep); }
-.link-booking { border: 1px solid var(--ink-soft); color: var(--ink); }
-.link-booking:hover { background: var(--washi-deep); }
-
-footer {
-max-width: 920px;
-margin: 0 auto;
-padding: 0 20px 60px;
-font-family: "Helvetica Neue", "Noto Sans TC", sans-serif;
-font-size: 14px;
-color: var(--ink-soft);
-}
-footer .note {
-border-left: 3px solid var(--gold);
-padding: 10px 16px;
-background: var(--washi-deep);
-border-radius: 0 var(--radius) var(--radius) 0;
-}
-
-@media (max-width: 620px) {
-.hotel-card { grid-template-columns: 100px 1fr; }
-.hotel-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
-}
-
-details.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 26px; margin-bottom: 28px; box-shadow: var(--shadow); }
-details.panel summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink-soft); list-style: none; }
-details.panel summary::-webkit-details-marker { display: none; }
-details.panel summary::before { content: "\25B8  "; color: var(--gold); }
-details.panel[open] summary::before { content: "\25BE  "; }
-details.panel[open] summary { margin-bottom: 16px; }
-details.panel .desc { margin-top: 4px; }
-  .area-suggestions { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--card); border: 1px solid var(--line); border-top: none; max-height: 240px; overflow-y: auto; z-index: 10; box-shadow: var(--shadow); }
-  .area-suggestions.open { display: block; }
-  .area-suggestions div { padding: 8px 12px; font-family: "Helvetica Neue", "Noto Sans TC", sans-serif; font-size: 14px; cursor: pointer; }
-  .area-suggestions div:hover { background: var(--washi-deep); }
+@media (max-width:360px){.f-num{grid-column:span 12}.f-date{grid-column:span 12}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header class="hero">
+<div class="topbar">
+<a class="brand" href="/"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 6.5c6 1.2 12 1.2 18 0M5 10.5h14M8 6.8V21M16 6.8V21"/></svg></span><span>旅宿<small>JAPAN STAY</small></span></a>
+<nav class="topbar-links"><a href="https://jptour.pages.dev" target="_blank" rel="noopener">日本旅遊情報站</a><a href="https://flights-276.pages.dev" target="_blank" rel="noopener">機票雷達</a></nav>
+</div>
+<svg class="hero-art" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+<circle cx="380" cy="110" r="78" fill="#E0553F" opacity=".9"/>
+<path d="M0 300 L150 150 Q180 122 210 150 L360 300Z" fill="#0F2238" opacity=".75"/>
+<path d="M150 150 Q180 122 210 150 L198 162 L186 152 L180 164 L172 152 L162 162Z" fill="#F7F3EB" opacity=".9"/>
+<path d="M200 300 L330 190 Q360 168 390 190 L520 300Z" fill="#0F2238" opacity=".55"/>
+<g transform="translate(398 170)" stroke="#C23B2C" stroke-width="9" stroke-linecap="round"><path d="M-8 6c40 8 80 8 120 0"/><path d="M4 26h92"/><path d="M22 8v122M78 8v122"/></g>
+</svg>
+<div class="hero-inner">
 <div class="eyebrow">JAPAN STAY</div>
-<h1>探索日本優質旅宿</h1>
-<p></p>  
+<h1>探索日本<br><em>優質旅宿</em></h1>
+<p>輸入地區與日期，即時查詢樂天旅行的飯店、旅館與溫泉宿空房，並一鍵帶入 Booking.com 交叉比價。</p>
+<div class="hero-chips">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>樂天官方即時空房</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>依價格由低到高排序</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Booking.com 一鍵比較</span>
+</div>
+</div>
 </header>
 <div class="seigaiha"></div>
 
 <main>
 
 <section class="panel">
+<div class="panel-head">
+<h2 class="panel-title"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>搜尋空房</h2>
+</div>
 <p class="desc">輸入地名或車站關鍵字（如：上野、京都、心齋橋），從建議清單中選擇地區，即可查詢該區域的即時空房。地區資料來自樂天旅行官方地區代碼，涵蓋範圍以樂天分區為準，非單一車站等級的精準定位。</p>
 <div class="field-grid">
-<div style="position:relative;">
+<div class="field f-area">
   <label for="areaInput">地區／車站</label>
-  <input id="areaInput" type="text" placeholder="輸入地名或車站，如：上野、京都、心齋橋" autocomplete="off">
-  <div id="areaSuggestions" class="area-suggestions"></div>
+  <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input id="areaInput" type="text" placeholder="輸入地名或車站，如：上野、京都、心齋橋" autocomplete="off"><div id="areaSuggestions" class="area-suggestions"></div></div>
+  <div class="quick-areas" id="quickAreas"><span>熱門：</span><button type="button">新宿</button><button type="button">上野</button><button type="button">京都</button><button type="button">難波</button><button type="button">札幌</button><button type="button">博多</button></div>
 </div>
-<div>
+<div class="field f-date">
 <label for="checkin">入住日期</label>
 <input id="checkin" type="date">
 </div>
-<div>
+<div class="field f-date">
 <label for="checkout">退房日期</label>
 <input id="checkout" type="date">
 </div>
-<div>
+<div class="field f-num">
   <label for="rooms">房間數</label>
-  <input id="rooms" type="number" min="1" max="10" value="1">
+  <input id="rooms" type="number" min="1" max="10" value="1" inputmode="numeric">
 </div>
-  <div>
+<div class="field f-num">
     <label for="adults">成人人數</label>
-    <input id="adults" type="number" min="1" max="10" value="2">
-  </div>
-  <div>
-    <label for="children">孩童人數</label>
-    <input id="children" type="number" min="0" max="10" value="0">
-  </div>
-<div>
-<label for="minPrice">最低價（每人/晚，日圓）</label>
-<input id="minPrice" type="number" min="0" step="1000" placeholder="不限">
+    <input id="adults" type="number" min="1" max="10" value="2" inputmode="numeric">
 </div>
-<div>
+<div class="field f-num">
+    <label for="children">孩童人數</label>
+    <input id="children" type="number" min="0" max="10" value="0" inputmode="numeric">
+</div>
+<div class="field f-price">
+<label for="minPrice">最低價（每人/晚，日圓）</label>
+<input id="minPrice" type="number" min="0" step="1000" placeholder="不限" inputmode="numeric">
+</div>
+<div class="field f-price">
 <label for="maxPrice">最高價（每人/晚，日圓）</label>
-<input id="maxPrice" type="number" min="0" step="1000" placeholder="不限">
+<input id="maxPrice" type="number" min="0" step="1000" placeholder="不限" inputmode="numeric">
 </div>
 </div>
 <div class="search-row">
+<div class="search-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>資料即時來自樂天旅行官方 API</div>
 <button class="btn btn-primary" id="searchBtn" type="button">查詢即時空房</button>
 </div>
 <div class="status" id="status"></div>
@@ -373,16 +334,17 @@ details.panel .desc { margin-top: 4px; }
     </select>
   </div>
   </div>
-    <div class="field-grid" style="margin-top:16px;">
-      <label class="sans"><input type="checkbox" id="sqKinen" style="width:auto;display:inline-block;margin-right:6px;">禁菸房</label>
-      <label class="sans"><input type="checkbox" id="sqInternet" style="width:auto;display:inline-block;margin-right:6px;">可上網</label>
-      <label class="sans"><input type="checkbox" id="sqDaiyoku" style="width:auto;display:inline-block;margin-right:6px;">大浴場</label>
-      <label class="sans"><input type="checkbox" id="sqOnsen" style="width:auto;display:inline-block;margin-right:6px;">溫泉</label>
-      <label class="sans"><input type="checkbox" id="sqBreakfast" style="width:auto;display:inline-block;margin-right:6px;">含早餐</label>
-      <label class="sans"><input type="checkbox" id="sqDinner" style="width:auto;display:inline-block;margin-right:6px;">含晚餐</label>
+    <label style="margin-top:18px">設施與餐食</label>
+    <div class="field-grid chip-grid">
+      <label class="sans"><input type="checkbox" id="sqKinen">禁菸房</label>
+      <label class="sans"><input type="checkbox" id="sqInternet">可上網</label>
+      <label class="sans"><input type="checkbox" id="sqDaiyoku">大浴場</label>
+      <label class="sans"><input type="checkbox" id="sqOnsen">溫泉</label>
+      <label class="sans"><input type="checkbox" id="sqBreakfast">含早餐</label>
+      <label class="sans"><input type="checkbox" id="sqDinner">含晚餐</label>
     </div>
   </details>
-  
+
 <section id="resultsSection" style="display:none;">
 <div class="results-head">
 <h2>查詢結果</h2>
@@ -398,6 +360,7 @@ details.panel .desc { margin-top: 4px; }
 價格資料即時來自樂天旅行官方 API，僅供參考，實際金額與空房狀況以樂天／Booking.com 結帳頁面為準。
 本工具不會抓取或顯示 Booking.com 的即時房價（避免違反其比價相關使用條款），「查看 Booking.com」按鈕僅導向其官網搜尋結果頁，由你自行比較。
 </div>
+<div class="footer-bar"><span><b>旅宿 JAPAN STAY</b>・日本住宿比價</span><span><a href="https://jptour.pages.dev" target="_blank" rel="noopener">日本旅遊情報站</a> ・ <a href="https://github.com/mywu-cloud/jpstay" target="_blank" rel="noopener">GitHub</a></span></div>
 </footer>
 
 <script>
@@ -619,5 +582,18 @@ statusEl.textContent = "連線失敗，請稍後再試。（" + err.message + "�
 })();
 </script>
 
+<script>
+/* ---- UI enhancements (design v2) ---- */
+(function(){
+  var input=document.getElementById('areaInput');
+  document.querySelectorAll('#quickAreas button').forEach(function(b){
+    b.addEventListener('click',function(){input.value=b.textContent;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));});
+  });
+  var rs=document.getElementById('resultsSection');
+  new MutationObserver(function(){
+    if(rs.style.display==='block'){var r=rs.getBoundingClientRect();if(r.top>window.innerHeight*0.6)rs.scrollIntoView({behavior:'smooth',block:'start'});}
+  }).observe(rs,{attributes:true,attributeFilter:['style']});
+})();
+</script>
 </body>
 </html>
