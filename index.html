@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B3350'/%3E%3Cpath d='M12 20h40M16 27h32M22 20v30M42 20v30' stroke='%23E0553F' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('jpstay-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <style>
 /* =========================================================
    旅宿 JAPAN STAY — Design v2（藍染 × 鳥居朱 × 和紙）
@@ -27,7 +28,27 @@
   --sans:"Noto Sans TC","Noto Sans CJK TC","Hiragino Sans","PingFang TC","Microsoft JhengHei",sans-serif;
   --serif:"Noto Serif TC","Noto Serif CJK TC","Hiragino Mincho ProN","PMingLiU",serif;
   --num:"Outfit","Noto Sans TC",sans-serif;
+  --field:#fff;--accent:#2B4C6F;--line-strong:#CDBFA5;--cheap-bg:#FFF8F5;--gold-ink:#8A6420;
+  --skel:#EEE7DA;--skel-hi:#F8F4EC;
+  color-scheme:light;
 }
+/* ---------- Dark theme（夜の藍） ---------- */
+:root[data-theme="dark"]{
+  --washi:#0C1620;--washi-deep:#15212D;--paper:#121E2A;--card:#132030;
+  --ink:#ECE6DA;--ink-soft:#B2BCC3;--ink-mute:#7F8B93;
+  --aizome:#335B85;--aizome-light:#1A2C40;--accent:#8EB6DE;
+  --torii-light:#3A1D1A;--gold-light:#30291A;--gold-ink:#E2C27F;
+  --line:#26384A;--line-soft:#1E2E3E;--line-strong:#3A5168;
+  --field:#0E1924;--cheap-bg:#24191A;--skel:#1A2836;--skel-hi:#22344A;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.3),0 30px 60px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] body{background-image:none}
+:root[data-theme="dark"] .price{color:#F08A78}
+:root[data-theme="dark"] .status.error{color:#F4A99B}
+:root[data-theme="dark"] input::placeholder{color:#5D6B76}
+body{transition:background-color .25s,color .25s}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--washi);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
@@ -76,7 +97,7 @@ section.panel{background:var(--paper);border:1px solid rgba(227,217,198,.8);bord
 .panel-title .seal{width:30px;height:30px;border-radius:8px;background:var(--torii-light);color:var(--torii);display:flex;align-items:center;justify-content:center}
 .panel-title .seal svg{width:17px;height:17px}
 section.panel .desc,details.panel .desc{font-size:13.5px;color:var(--ink-soft);margin:0 0 18px;line-height:1.75}
-.desc-toggle{font-size:13px;color:var(--aizome);background:none;border:none;cursor:pointer;padding:4px 0;font-family:inherit}
+.desc-toggle{font-size:13px;color:var(--accent);background:none;border:none;cursor:pointer;padding:4px 0;font-family:inherit}
 
 .field-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px 14px}
 .f-area{grid-column:span 6}.f-date{grid-column:span 3}
@@ -84,21 +105,21 @@ section.panel .desc,details.panel .desc{font-size:13.5px;color:var(--ink-soft);m
 .field{position:relative}
 label{font-size:12.5px;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:7px;letter-spacing:.04em}
 .input-wrap{position:relative}
-.input-wrap > svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--aizome);opacity:.75;pointer-events:none}
+.input-wrap > svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--accent);opacity:.75;pointer-events:none}
 .input-wrap > svg ~ input{padding-left:42px}
-input,select{width:100%;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#fff;font-family:var(--sans);font-size:15.5px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+input,select{width:100%;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--field);font-family:var(--sans);font-size:15.5px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
 input[type=date]{font-family:var(--num);font-weight:500;letter-spacing:.02em}
 input[type=number]{font-family:var(--num);font-weight:600}
 input::placeholder{color:#A9B1B5;font-weight:400;font-family:var(--sans)}
 select{padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238A969C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
-input:hover,select:hover{border-color:#CDBFA5}
-input:focus,select:focus{outline:none;border-color:var(--aizome);box-shadow:0 0 0 4px rgba(43,76,111,.13)}
+input:hover,select:hover{border-color:var(--line-strong)}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(43,76,111,.13)}
 #areaInput{font-weight:700}
 
 .quick-areas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .quick-areas > span{font-size:12px;color:var(--ink-mute);margin-right:2px}
 .quick-areas button{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--washi);color:var(--ink-soft);font-size:12.5px;font-family:inherit;cursor:pointer;transition:all .15s}
-.quick-areas button:hover{border-color:var(--aizome);color:var(--aizome);background:var(--aizome-light)}
+.quick-areas button:hover{border-color:var(--accent);color:var(--accent);background:var(--aizome-light)}
 
 .search-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);flex-wrap:wrap}
 .search-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-mute)}
@@ -110,7 +131,7 @@ input:focus,select:focus{outline:none;border-color:var(--aizome);box-shadow:0 0 
 .btn-primary:disabled{background:#C9B79E;box-shadow:none;cursor:wait;transform:none}
 .btn-primary:disabled::before{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.btn-ghost{background:transparent;border:1px solid var(--aizome);color:var(--aizome)}
+.btn-ghost{background:transparent;border:1px solid var(--aizome);color:var(--accent)}
 .btn-ghost:hover{background:var(--aizome);color:#fff}
 
 .status{font-size:14px;color:var(--ink-soft);margin-top:12px;min-height:0;display:flex;align-items:center;gap:8px}
@@ -132,34 +153,35 @@ details.panel > .desc{margin:16px 24px 18px}
 details.panel > .field-grid:last-child{margin-bottom:22px}
 #advancedFilters .field-grid > div{grid-column:span 4}
 .chip-grid{display:flex!important;flex-wrap:wrap;gap:8px!important}
-.chip-grid label.sans{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;margin:0;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;user-select:none;transition:all .15s;letter-spacing:0}
-.chip-grid label.sans:hover{border-color:var(--aizome)}
+.chip-grid label.sans{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;margin:0;border:1.5px solid var(--line);border-radius:999px;background:var(--field);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;user-select:none;transition:all .15s;letter-spacing:0}
+.chip-grid label.sans:hover{border-color:var(--accent)}
 .chip-grid label.sans input{position:absolute;opacity:0;width:0!important;height:0;margin:0!important}
-.chip-grid label.sans::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid #C8BBA3;background:#fff;transition:all .15s}
+.chip-grid label.sans::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid #C8BBA3;background:var(--field);transition:all .15s}
 .chip-grid label.sans:has(input:checked){background:var(--aizome);border-color:var(--aizome);color:#fff}
 .chip-grid label.sans:has(input:checked)::before{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232B4C6F' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center no-repeat}
 .chip-grid label.sans:has(input:focus-visible){outline:2px solid var(--aizome);outline-offset:2px}
 
 /* Area autocomplete */
-.area-suggestions{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;max-height:300px;overflow-y:auto;z-index:20;box-shadow:var(--shadow-lg);padding:6px}
+.area-suggestions{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--field);border:1px solid var(--line);border-radius:14px;max-height:300px;overflow-y:auto;z-index:20;box-shadow:var(--shadow-lg);padding:6px}
 .area-suggestions.open{display:block;animation:drop .15s ease}
 @keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .area-suggestions div{padding:10px 12px 10px 38px;font-size:14.5px;cursor:pointer;border-radius:9px;position:relative;line-height:1.5}
 .area-suggestions div::before{content:"";position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);opacity:.6;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B4C6F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
-.area-suggestions div:hover{background:var(--aizome-light);color:var(--aizome-deep)}
+.area-suggestions div:hover{background:var(--aizome-light);color:var(--accent)}
 
 /* ---------- Results ---------- */
-#resultsSection{scroll-margin-top:16px;animation:drop .3s ease}
+#resultsSection,#searchPanel{scroll-margin-top:76px}
+#resultsSection{animation:drop .3s ease}
 .results-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 16px;flex-wrap:wrap}
 .results-head h2{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.04em;margin:0;display:flex;align-items:center;gap:12px}
 .results-head h2::before{content:"";width:6px;height:26px;border-radius:3px;background:var(--torii)}
-.results-count{font-size:13.5px;color:var(--aizome);background:var(--aizome-light);padding:5px 14px;border-radius:999px;font-weight:700;font-family:var(--num)}
+.results-count{font-size:13.5px;color:var(--accent);background:var(--aizome-light);padding:5px 14px;border-radius:999px;font-weight:700;font-family:var(--num)}
 .card-list{display:grid;grid-template-columns:1fr;gap:14px}
 .hotel-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-columns:220px 1fr auto;gap:22px;padding:14px;position:relative;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;animation:drop .35s ease both}
-.hotel-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#D6C7AB}
+.hotel-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
 .hotel-card:nth-child(2){animation-delay:.03s}.hotel-card:nth-child(3){animation-delay:.06s}.hotel-card:nth-child(4){animation-delay:.09s}.hotel-card:nth-child(5){animation-delay:.12s}
-.hotel-card.cheapest{border:1.5px solid var(--torii);background:linear-gradient(90deg,var(--paper),#FFF8F5)}
+.hotel-card.cheapest{border:1.5px solid var(--torii);background:linear-gradient(90deg,var(--paper),var(--cheap-bg))}
 .hotel-card .stamp{position:absolute;top:24px;left:24px;z-index:2;background:var(--torii);color:#fff;font-size:12.5px;font-weight:700;padding:5px 12px 5px 10px;border-radius:8px;letter-spacing:.08em;box-shadow:0 6px 14px -6px rgba(154,43,31,.9);display:flex;align-items:center;gap:5px}
 .hotel-card .stamp::before{content:"★";font-size:11px}
 .hotel-card img{width:220px;height:160px;object-fit:cover;border-radius:12px;background:var(--washi-deep);display:block}
@@ -167,7 +189,7 @@ details.panel > .field-grid:last-child{margin-bottom:22px}
 .hotel-info h3{margin:0 0 8px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.45;letter-spacing:.02em}
 .hotel-info .addr{font-size:13.5px;color:var(--ink-soft);margin-bottom:10px;padding-left:20px;position:relative;line-height:1.6}
 .hotel-info .addr::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;opacity:.65;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E5D66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
-.hotel-info .review{align-self:flex-start;font-family:var(--num);font-size:13.5px;font-weight:600;color:#8A6420;background:var(--gold-light);padding:4px 12px;border-radius:8px}
+.hotel-info .review{align-self:flex-start;font-family:var(--num);font-size:13.5px;font-weight:600;color:var(--gold-ink);background:var(--gold-light);padding:4px 12px;border-radius:8px}
 .hotel-info .review:empty{display:none}
 .hotel-actions{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:12px;min-width:190px;padding:6px 6px 4px 22px;border-left:1px dashed var(--line)}
 .price{font-family:var(--num);font-size:30px;font-weight:700;color:var(--torii);line-height:1.1;text-align:right;letter-spacing:-.01em;margin-top:4px}
@@ -178,8 +200,8 @@ details.panel > .field-grid:last-child{margin-bottom:22px}
 .link-rakuten:hover{background:var(--aizome-deep)}
 .link-rakuten::after{content:"→";transition:transform .15s}
 .link-rakuten:hover::after{transform:translateX(3px)}
-.link-booking{border:1.5px solid var(--line);color:var(--ink);background:#fff}
-.link-booking:hover{border-color:var(--aizome);color:var(--aizome)}
+.link-booking{border:1.5px solid var(--line);color:var(--ink);background:var(--field)}
+.link-booking:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ---------- Footer ---------- */
 footer{max-width:1120px;margin:0 auto;padding:0 20px 56px;font-size:13.5px;color:var(--ink-soft)}
@@ -241,15 +263,135 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
   .footer-bar{justify-content:center;text-align:center}
 }
 @media (max-width:360px){.f-num{grid-column:span 12}.f-date{grid-column:span 12}}
+/* =========================================================
+   v3 additions
+   ========================================================= */
+.topbar-right{display:flex;align-items:center;gap:8px}
+.theme-toggle{width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,transform .2s;backdrop-filter:blur(4px)}
+.theme-toggle:hover{background:rgba(255,255,255,.18)}
+.theme-toggle:active{transform:scale(.92)}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle .i-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .i-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .i-moon{display:none}
+
+/* sticky mini bar */
+.mini-bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,calc((100vw - 1120px)/2));padding-top:max(10px,env(safe-area-inset-top));background:rgba(15,34,56,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:#fff;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}
+.mini-bar.show{transform:none}
+.mini-bar .brand{font-size:15px}
+.mini-bar .brand-mark{width:28px;height:28px;border-radius:8px}
+.mini-bar .brand-mark svg{width:16px;height:16px}
+.mini-summary{flex:1;min-width:0;font-size:13px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.mini-bar button.mini-edit{height:34px;padding:0 14px;border-radius:999px;border:none;background:var(--torii);color:#fff;font:700 13px var(--sans);cursor:pointer;white-space:nowrap}
+
+/* nights badge */
+.nights{display:inline-flex;align-items:center;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--torii-light);color:var(--torii);font:600 11.5px var(--num);letter-spacing:.02em;vertical-align:1px}
+:root[data-theme="dark"] .nights{color:#F4A99B}
+.nights.bad{background:var(--torii);color:#fff}
+
+/* stepper */
+.stepper{display:flex;align-items:stretch;height:50px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--field);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.stepper:hover{border-color:var(--line-strong)}
+.stepper:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(43,76,111,.13)}
+.stepper input{border:none!important;box-shadow:none!important;height:100%;text-align:center;padding:0 2px;min-width:0;background:transparent;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper button{flex:0 0 38px;border:none;background:transparent;color:var(--accent);font-size:20px;line-height:1;cursor:pointer;font-family:var(--num);transition:background .15s}
+.stepper button:hover{background:var(--aizome-light)}
+.stepper button:disabled{color:var(--ink-mute);opacity:.4;cursor:default;background:transparent}
+
+/* autocomplete */
+.area-suggestions div.active{background:var(--aizome-light);color:var(--accent)}
+.area-suggestions mark{background:none;color:var(--torii);font-weight:700}
+:root[data-theme="dark"] .area-suggestions mark{color:#F4A99B}
+.area-hint{font-size:12px;color:var(--ink-mute);margin-top:6px;display:flex;align-items:center;gap:6px}
+.area-hint.ok{color:#2E9C6A}
+.area-hint.ok::before{content:"✓";font-weight:700}
+
+/* results toolbar */
+.results-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sort-wrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-mute)}
+.sort-wrap select{height:38px;width:auto;font-size:14px;padding:0 36px 0 14px;border-radius:999px;background-position:right 13px center}
+.results-sub{font-size:13px;color:var(--ink-mute);margin:-8px 0 16px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.results-sub b{color:var(--ink-soft);font-weight:700}
+
+/* hotel card extras */
+.hotel-card .img-wrap{position:relative;width:220px;height:160px;border-radius:12px;overflow:hidden;background:var(--washi-deep)}
+.hotel-card .img-wrap img{width:100%;height:100%;border-radius:0;transition:transform .5s ease}
+.hotel-card:hover .img-wrap img{transform:scale(1.05)}
+.hotel-card .img-wrap.noimg::after{content:"旅宿";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 22px var(--serif);letter-spacing:.2em;color:var(--ink-mute);opacity:.5}
+.hotel-card .rank{position:absolute;right:8px;bottom:8px;min-width:28px;height:24px;padding:0 8px;border-radius:999px;background:rgba(15,34,56,.78);color:#fff;font:600 12px var(--num);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.hotel-card .stamp{top:22px;left:22px}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 10px;border-radius:8px;background:var(--aizome-light);color:var(--accent);font-weight:500;line-height:1.5}
+.tag svg{width:13px;height:13px;flex-shrink:0}
+.hotel-info .review{align-self:auto;display:inline-flex;align-items:center;gap:6px}
+.hotel-info .review .score{font-size:15px;font-weight:700}
+.hotel-info .review .cnt{font-weight:500;opacity:.8;font-size:12.5px}
+.access{font-size:13px;color:var(--ink-mute);line-height:1.6;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.map-link{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap}
+.map-link:hover{text-decoration:underline}
+.price-note{font-size:12px;color:var(--ink-mute);text-align:right;font-family:var(--sans);margin-top:4px;line-height:1.5}
+.price-note b{font-family:var(--num);color:var(--ink-soft);font-weight:600}
+
+/* skeleton */
+.skeleton{pointer-events:none}
+.skeleton .sk{border-radius:8px;background:linear-gradient(90deg,var(--skel) 0%,var(--skel-hi) 50%,var(--skel) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.skeleton .sk-img{width:220px;height:160px;border-radius:12px}
+.skeleton .sk-l{height:20px;width:62%;margin:6px 0 12px}
+.skeleton .sk-m{height:14px;width:80%;margin-bottom:10px}
+.skeleton .sk-s{height:24px;width:120px}
+.skeleton .sk-p{height:32px;width:120px;margin-left:auto}
+.skeleton .sk-b{height:42px;width:100%;border-radius:999px}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* empty state */
+.empty{text-align:center;padding:40px 20px;background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft)}
+.empty svg{width:56px;height:56px;color:var(--ink-mute);opacity:.6;margin-bottom:8px}
+.empty h3{font-family:var(--serif);margin:0 0 6px;color:var(--ink);font-size:18px}
+.empty p{margin:0;font-size:14px}
+
+/* back to top */
+.to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:25;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--accent);box-shadow:var(--shadow-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:20px;height:20px}
+
+@media (max-width:1000px){
+  .hotel-card .img-wrap{width:180px;height:140px}
+  .skeleton .sk-img{width:180px;height:140px}
+  .price-wrap{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .price-note{text-align:left;margin:0 0 2px;padding-left:16px;border-left:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .topbar-links{display:none}
+  .mini-summary{text-align:left;font-size:12px}
+  .stepper{height:48px}
+  .stepper button{flex-basis:32px}
+  .hotel-card .img-wrap{width:100%;height:auto;aspect-ratio:2/1;border-radius:0}
+  .hotel-card .stamp{top:12px;left:12px}
+  .skeleton{padding:0!important}
+  .skeleton .sk-img{width:100%;height:auto;aspect-ratio:2/1;border-radius:0}
+  .skeleton .hotel-info{padding:14px 16px}
+  .skeleton .hotel-actions{padding:0 16px 16px}
+  .results-head{align-items:center}
+  .results-tools{width:100%;justify-content:space-between}
+  .sort-wrap select{height:36px;font-size:13.5px}
+  .price-note{text-align:right;margin:0;padding-left:0;border-left:none}
+  .price-wrap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+}
+@media (min-width:1001px){
+  .card-list.compact{grid-template-columns:1fr 1fr}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<div class="mini-bar" id="miniBar" aria-hidden="true"><a class="brand" href="#top" tabindex="-1"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 6.5c6 1.2 12 1.2 18 0M5 10.5h14M8 6.8V21M16 6.8V21"/></svg></span><span>旅宿</span></a><div class="mini-summary" id="miniSummary"></div><button class="mini-edit" type="button" id="miniEdit" tabindex="-1">修改條件</button><button tabindex="-1" class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色／淺色模式" title="切換深色／淺色模式"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+
+<header class="hero" id="top">
 <div class="topbar">
 <a class="brand" href="/"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 6.5c6 1.2 12 1.2 18 0M5 10.5h14M8 6.8V21M16 6.8V21"/></svg></span><span>旅宿<small>JAPAN STAY</small></span></a>
-<nav class="topbar-links"><a href="https://jptour.pages.dev" target="_blank" rel="noopener">日本旅遊情報站</a><a href="https://flights-276.pages.dev" target="_blank" rel="noopener">機票雷達</a></nav>
+<div class="topbar-right"><nav class="topbar-links"><a href="https://jptour.pages.dev" target="_blank" rel="noopener">日本旅遊情報站</a><a href="https://flights-276.pages.dev" target="_blank" rel="noopener">機票雷達</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色／淺色模式" title="切換深色／淺色模式"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 </div>
 <svg class="hero-art" viewBox="0 0 520 300" fill="none" aria-hidden="true">
 <circle cx="380" cy="110" r="78" fill="#E0553F" opacity=".9"/>
@@ -273,7 +415,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 
 <main>
 
-<section class="panel">
+<section class="panel" id="searchPanel">
 <div class="panel-head">
 <h2 class="panel-title"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>搜尋空房</h2>
 </div>
@@ -282,6 +424,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 <div class="field f-area">
   <label for="areaInput">地區／車站</label>
   <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input id="areaInput" type="text" placeholder="輸入地名或車站，如：上野、京都、心齋橋" autocomplete="off"><div id="areaSuggestions" class="area-suggestions"></div></div>
+  <div class="area-hint" id="areaHint">載入地區資料中…</div>
   <div class="quick-areas" id="quickAreas"><span>熱門：</span><button type="button">新宿</button><button type="button">上野</button><button type="button">京都</button><button type="button">難波</button><button type="button">札幌</button><button type="button">博多</button></div>
 </div>
 <div class="field f-date">
@@ -289,20 +432,20 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 <input id="checkin" type="date">
 </div>
 <div class="field f-date">
-<label for="checkout">退房日期</label>
+<label for="checkout">退房日期<span class="nights" id="nightsBadge"></span></label>
 <input id="checkout" type="date">
 </div>
 <div class="field f-num">
   <label for="rooms">房間數</label>
-  <input id="rooms" type="number" min="1" max="10" value="1" inputmode="numeric">
+  <div class="stepper"><button type="button" data-step="-1" aria-label="減少">−</button><input id="rooms" type="number" min="1" max="10" value="1" inputmode="numeric"><button type="button" data-step="1" aria-label="增加">＋</button></div>
 </div>
 <div class="field f-num">
     <label for="adults">成人人數</label>
-    <input id="adults" type="number" min="1" max="10" value="2" inputmode="numeric">
+    <div class="stepper"><button type="button" data-step="-1" aria-label="減少">−</button><input id="adults" type="number" min="1" max="10" value="2" inputmode="numeric"><button type="button" data-step="1" aria-label="增加">＋</button></div>
 </div>
 <div class="field f-num">
     <label for="children">孩童人數</label>
-    <input id="children" type="number" min="0" max="10" value="0" inputmode="numeric">
+    <div class="stepper"><button type="button" data-step="-1" aria-label="減少">−</button><input id="children" type="number" min="0" max="10" value="0" inputmode="numeric"><button type="button" data-step="1" aria-label="增加">＋</button></div>
 </div>
 <div class="field f-price">
 <label for="minPrice">最低價（每人/晚，日圓）</label>
@@ -348,8 +491,12 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 <section id="resultsSection" style="display:none;">
 <div class="results-head">
 <h2>查詢結果</h2>
+<div class="results-tools">
 <span class="results-count" id="resultsCount"></span>
+<div class="sort-wrap"><label for="sortBy" style="margin:0;font-weight:500">排序</label><select id="sortBy"><option value="price">價格 低→高</option><option value="price-desc">價格 高→低</option><option value="rating">評價 高→低</option><option value="reviews">評論數 多→少</option></select></div>
 </div>
+</div>
+<div class="results-sub" id="resultsSub"></div>
 <div class="card-list" id="cardList"></div>
 </section>
 
@@ -362,13 +509,66 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 </div>
 <div class="footer-bar"><span><b>旅宿 JAPAN STAY</b>・日本住宿比價</span><span><a href="https://jptour.pages.dev" target="_blank" rel="noopener">日本旅遊情報站</a> ・ <a href="https://github.com/mywu-cloud/jpstay" target="_blank" rel="noopener">GitHub</a></span></div>
 </footer>
+<button class="to-top" id="toTop" type="button" aria-label="回到頁首"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 (function () {
-var AREA_LEAFS = [];
+  "use strict";
+  var WORKER_BASE = "https://jpstay-api.tw-mywu.workers.dev";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- helpers ---------- */
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // 全形英數／空白轉半形（如「Ｌ　ｓｔａｙ」→「L stay」），閱讀更舒服
+  function norm(v) {
+    v = String(v || "");
+    try { v = v.normalize("NFKC"); } catch (e) {}
+    return v.replace(/\s{2,}/g, " ").trim();
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  function yen(n) { return "¥" + Number(n).toLocaleString("ja-JP"); }
+  function fmt(d) {
+    var y = d.getFullYear(), m = ("0" + (d.getMonth() + 1)).slice(-2), dd = ("0" + d.getDate()).slice(-2);
+    return y + "-" + m + "-" + dd;
+  }
+  function parseDate(v) { var p = (v || "").split("-"); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]) : null; }
+  function nightsBetween(a, b) {
+    var x = parseDate(a), y = parseDate(b);
+    return x && y ? Math.round((y - x) / 86400000) : 0;
+  }
+  function mdw(v) {
+    var d = parseDate(v); if (!d) return "";
+    return (d.getMonth() + 1) + "/" + d.getDate() + "（" + "日一二三四五六"[d.getDay()] + "）";
+  }
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    if (metaTheme) metaTheme.setAttribute("content", t === "dark" ? "#0C1620" : "#1B3350");
+  }
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("jpstay-theme", next); } catch (e) {}
+    });
+  });
+
+  /* ---------- area autocomplete ---------- */
+  var AREA_LEAFS = [];
   var selectedArea = null;
-  var areaInput = document.getElementById("areaInput");
-  var areaSuggestions = document.getElementById("areaSuggestions");
+  var activeIdx = -1;
+  var areaInput = $("areaInput");
+  var areaSuggestions = $("areaSuggestions");
+  var areaHint = $("areaHint");
+
   function flattenAreaClasses(data) {
     var leafs = [];
     var largeClasses = (data.areaClasses && data.areaClasses.largeClasses) || [];
@@ -379,19 +579,15 @@ var AREA_LEAFS = [];
             small.detailClasses.forEach(function (detail) {
               leafs.push({
                 label: detail.detailClassName + "（" + small.smallClassName + "・" + middle.middleClassName + "）",
-                largeClassCode: large.largeClassCode,
-                middleClassCode: middle.middleClassCode,
-                smallClassCode: small.smallClassCode,
-                detailClassCode: detail.detailClassCode
+                largeClassCode: large.largeClassCode, middleClassCode: middle.middleClassCode,
+                smallClassCode: small.smallClassCode, detailClassCode: detail.detailClassCode
               });
             });
           } else {
             leafs.push({
               label: small.smallClassName + "（" + middle.middleClassName + "）",
-              largeClassCode: large.largeClassCode,
-              middleClassCode: middle.middleClassCode,
-              smallClassCode: small.smallClassCode,
-              detailClassCode: null
+              largeClassCode: large.largeClassCode, middleClassCode: middle.middleClassCode,
+              smallClassCode: small.smallClassCode, detailClassCode: null
             });
           }
         });
@@ -399,200 +595,299 @@ var AREA_LEAFS = [];
     });
     return leafs;
   }
+  function setHint() {
+    if (!AREA_LEAFS.length) return;
+    if (selectedArea) { areaHint.className = "area-hint ok"; areaHint.textContent = "已選擇地區"; }
+    else { areaHint.className = "area-hint"; areaHint.textContent = "請從下拉清單點選一個地區"; }
+  }
+  function closeSuggestions() { areaSuggestions.classList.remove("open"); areaSuggestions.innerHTML = ""; activeIdx = -1; areaInput.setAttribute("aria-expanded", "false"); }
   function selectArea(leaf) {
     selectedArea = leaf;
     areaInput.value = leaf.label;
-    areaSuggestions.classList.remove("open");
-    areaSuggestions.innerHTML = "";
+    closeSuggestions();
+    setHint(); updateSummary();
   }
+  function highlight(label, q) {
+    var i = label.indexOf(q);
+    if (i < 0 || !q) return esc(label);
+    return esc(label.slice(0, i)) + "<mark>" + esc(label.slice(i, i + q.length)) + "</mark>" + esc(label.slice(i + q.length));
+  }
+  var currentMatches = [];
   function renderSuggestions(query) {
-    if (!query) { areaSuggestions.classList.remove("open"); areaSuggestions.innerHTML = ""; return; }
-    var matches = AREA_LEAFS.filter(function (l) { return l.label.indexOf(query) !== -1; }).slice(0, 8);
-    if (!matches.length) { areaSuggestions.classList.remove("open"); areaSuggestions.innerHTML = ""; return; }
+    if (!query) { closeSuggestions(); return; }
+    currentMatches = AREA_LEAFS.filter(function (l) { return l.label.indexOf(query) !== -1; }).slice(0, 8);
+    if (!currentMatches.length) {
+      areaSuggestions.innerHTML = AREA_LEAFS.length ? '<div style="cursor:default;color:var(--ink-mute)">找不到「' + esc(query) + '」，試試其他地名（可用日文漢字，如：心斎橋）</div>' : "";
+      areaSuggestions.classList.toggle("open", !!AREA_LEAFS.length);
+      activeIdx = -1; return;
+    }
     areaSuggestions.innerHTML = "";
-    matches.forEach(function (leaf) {
+    activeIdx = -1;
+    currentMatches.forEach(function (leaf, k) {
       var item = document.createElement("div");
-      item.textContent = leaf.label;
+      item.setAttribute("role", "option");
+      item.innerHTML = highlight(leaf.label, query);
       item.addEventListener("mousedown", function (e) { e.preventDefault(); selectArea(leaf); });
+      item.addEventListener("mouseenter", function () { setActive(k); });
       areaSuggestions.appendChild(item);
     });
     areaSuggestions.classList.add("open");
+    areaInput.setAttribute("aria-expanded", "true");
   }
-  areaInput.addEventListener("input", function () { selectedArea = null; renderSuggestions(areaInput.value.trim()); });
-  areaInput.addEventListener("blur", function () { areaSuggestions.classList.remove("open"); });
-  
-
-
-var WORKER_BASE = "https://jpstay-api.tw-mywu.workers.dev";
+  function setActive(k) {
+    var items = areaSuggestions.querySelectorAll("div[role=option]");
+    items.forEach(function (el, n) { el.classList.toggle("active", n === k); });
+    activeIdx = k;
+    if (items[k]) items[k].scrollIntoView({ block: "nearest" });
+  }
+  areaInput.setAttribute("role", "combobox");
+  areaInput.setAttribute("aria-autocomplete", "list");
+  areaInput.setAttribute("aria-expanded", "false");
+  areaInput.addEventListener("input", function () { selectedArea = null; setHint(); renderSuggestions(areaInput.value.trim()); });
+  areaInput.addEventListener("focus", function () { if (!selectedArea && areaInput.value.trim()) renderSuggestions(areaInput.value.trim()); });
+  areaInput.addEventListener("blur", function () { setTimeout(closeSuggestions, 80); });
+  areaInput.addEventListener("keydown", function (e) {
+    var n = currentMatches.length;
+    if (!areaSuggestions.classList.contains("open") || !n) { if (e.key === "Enter") { e.preventDefault(); doSearch(); } return; }
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((activeIdx + 1) % n); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((activeIdx - 1 + n) % n); }
+    else if (e.key === "Enter") { e.preventDefault(); selectArea(currentMatches[activeIdx >= 0 ? activeIdx : 0]); }
+    else if (e.key === "Escape") { closeSuggestions(); }
+  });
 
   fetch(WORKER_BASE + "/area-class?formatVersion=2").then(function (r) { return r.json(); }).then(function (data) {
     AREA_LEAFS = flattenAreaClasses(data);
     var defaultLeaf = AREA_LEAFS.find(function (l) { return l.middleClassCode === "tokyo" && l.detailClassCode === "A"; });
-    if (defaultLeaf) selectArea(defaultLeaf);
-  }).catch(function () {});
-  
+    if (defaultLeaf) selectArea(defaultLeaf); else setHint();
+  }).catch(function () { areaHint.className = "area-hint"; areaHint.textContent = "地區資料載入失敗，請重新整理頁面"; });
 
-// default dates: next Friday -> Saturday
-function fmt(d) { return d.toISOString().slice(0,10); }
-var today = new Date();
-var friday = new Date(today);
-friday.setDate(today.getDate() + ((5 - today.getDay() + 7) % 7 || 7));
-var saturday = new Date(friday);
-saturday.setDate(friday.getDate() + 1);
-document.getElementById("checkin").value = fmt(friday);
-document.getElementById("checkout").value = fmt(saturday);
-
-var statusEl = document.getElementById("status");
-var searchBtn = document.getElementById("searchBtn");
-var resultsSection = document.getElementById("resultsSection");
-var cardList = document.getElementById("cardList");
-var resultsCount = document.getElementById("resultsCount");
-
-
-
-function bookingUrl(hotelName, areaLabel, checkin, checkout, adults, rooms, children, aid) {
-  var params = new URLSearchParams({
-    ss: hotelName || areaLabel || "Japan",
-    checkin: checkin,
-    checkout: checkout,
-    group_adults: adults,
-    no_rooms: rooms
+  document.querySelectorAll("#quickAreas button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      areaInput.value = b.textContent; areaInput.focus();
+      areaInput.dispatchEvent(new Event("input", { bubbles: true }));
+    });
   });
-  if (aid) params.set("aid", aid); if (Number(children) > 0) params.set("group_children", children);
-  return "https://www.booking.com/searchresults.html?" + params.toString();
-}
 
-searchBtn.addEventListener("click", function () {
-var affId = "";
-  var bookingAid = "";
-  var rooms = document.getElementById("rooms").value || "1";
-  var adults = document.getElementById("adults").value || "2";
-  var children = document.getElementById("children").value || "0";
-  var checkin = document.getElementById("checkin").value;
-  var checkout = document.getElementById("checkout").value;
-  var minPrice = document.getElementById("minPrice").value;
-  var maxPrice = document.getElementById("maxPrice").value;
-  var minStar = document.getElementById("minStar").value;
-  var squeeze = [];
-  if (document.getElementById("sqKinen").checked) squeeze.push("kinen");
-  if (document.getElementById("sqInternet").checked) squeeze.push("internet");
-  if (document.getElementById("sqDaiyoku").checked) squeeze.push("daiyoku");
-  if (document.getElementById("sqOnsen").checked) squeeze.push("onsen");
-  if (document.getElementById("sqBreakfast").checked) squeeze.push("breakfast");
-  if (document.getElementById("sqDinner").checked) squeeze.push("dinner");
+  /* ---------- dates ---------- */
+  var checkinEl = $("checkin"), checkoutEl = $("checkout"), nightsBadge = $("nightsBadge");
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var friday = new Date(today);
+  friday.setDate(today.getDate() + ((5 - today.getDay() + 7) % 7 || 7));
+  var saturday = new Date(friday); saturday.setDate(friday.getDate() + 1);
+  checkinEl.value = fmt(friday);
+  checkoutEl.value = fmt(saturday);
+  checkinEl.min = fmt(today);
+  function syncDates(changed) {
+    var ci = parseDate(checkinEl.value);
+    if (ci) {
+      var minOut = new Date(ci); minOut.setDate(ci.getDate() + 1);
+      checkoutEl.min = fmt(minOut);
+      if (changed === "in" && nightsBetween(checkinEl.value, checkoutEl.value) < 1) checkoutEl.value = fmt(minOut);
+    }
+    var n = nightsBetween(checkinEl.value, checkoutEl.value);
+    nightsBadge.textContent = n > 0 ? n + " 晚" : "日期有誤";
+    nightsBadge.className = "nights" + (n > 0 ? "" : " bad");
+    updateSummary();
+  }
+  checkinEl.addEventListener("change", function () { syncDates("in"); });
+  checkoutEl.addEventListener("change", function () { syncDates("out"); });
 
-statusEl.className = "status";
-resultsSection.style.display = "none";
+  /* ---------- steppers ---------- */
+  document.querySelectorAll(".stepper").forEach(function (st) {
+    var input = st.querySelector("input");
+    var btns = st.querySelectorAll("button");
+    function clamp() {
+      var min = +input.min || 0, max = +input.max || 99, v = parseInt(input.value, 10);
+      if (isNaN(v)) v = min;
+      v = Math.max(min, Math.min(max, v));
+      input.value = v;
+      btns[0].disabled = v <= min; btns[1].disabled = v >= max;
+      updateSummary();
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { input.value = (parseInt(input.value, 10) || 0) + (+b.dataset.step); clamp(); });
+    });
+    input.addEventListener("change", clamp);
+    clamp();
+  });
 
-if (!checkin || !checkout) {
-statusEl.className = "status error";
-statusEl.textContent = "請選擇入住與退房日期。";
-return;
-}
+  /* ---------- summary / mini bar ---------- */
+  var miniBar = $("miniBar"), miniSummary = $("miniSummary");
+  function shortArea() { return selectedArea ? selectedArea.label.replace(/（.*$/, "") : "未選地區"; }
+  function updateSummary() {
+    if (!miniSummary || !checkoutEl) return;
+    var n = nightsBetween(checkinEl.value, checkoutEl.value);
+    miniSummary.textContent = shortArea() + "・" + mdw(checkinEl.value) + (n > 0 ? " " + n + "晚" : "") + "・" + ($("adults").value || 2) + "人";
+  }
+  syncDates();
 
-  if (!selectedArea) {
-    statusEl.className = "status error";
-    statusEl.textContent = "請從建議清單中選擇地區。";
-    return;
+  var panel = $("searchPanel"), toTop = $("toTop");
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    var past = panel.getBoundingClientRect().bottom < 0;
+    miniBar.classList.toggle("show", past);
+    miniBar.setAttribute("aria-hidden", past ? "false" : "true");
+    miniBar.querySelectorAll("a,button").forEach(function (el) { el.tabIndex = past ? 0 : -1; });
+    toTop.classList.toggle("show", y > 900);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  function goPanel() { panel.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { areaInput.focus({ preventScroll: true }); }, 450); }
+  $("miniEdit").addEventListener("click", goPanel);
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ---------- search ---------- */
+  var statusEl = $("status"), searchBtn = $("searchBtn");
+  var resultsSection = $("resultsSection"), cardList = $("cardList");
+  var resultsCount = $("resultsCount"), resultsSub = $("resultsSub"), sortBy = $("sortBy");
+  var lastHotels = [], lastCtx = null;
+
+  function bookingUrl(hotelName, areaLabel, checkin, checkout, adults, rooms, children, aid) {
+    var params = new URLSearchParams({ ss: hotelName || areaLabel || "Japan", checkin: checkin, checkout: checkout, group_adults: adults, no_rooms: rooms });
+    if (aid) params.set("aid", aid);
+    if (Number(children) > 0) params.set("group_children", children);
+    return "https://www.booking.com/searchresults.html?" + params.toString();
+  }
+  function mapUrl(name, addr) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + addr);
+  }
+  function showError(msg) { statusEl.className = "status error"; statusEl.textContent = msg; }
+  function scrollToResults() {
+    var r = resultsSection.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.6 || r.top < 0) resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function showSkeleton() {
+    resultsCount.textContent = "查詢中…";
+    resultsSub.innerHTML = "";
+    var one = '<div class="hotel-card skeleton"><div class="sk sk-img"></div><div class="hotel-info"><div class="sk sk-l"></div><div class="sk sk-m"></div><div class="sk sk-s"></div></div><div class="hotel-actions"><div class="sk sk-p"></div><div class="link-row"><div class="sk sk-b"></div><div class="sk sk-b"></div></div></div></div>';
+    cardList.innerHTML = one + one + one;
+    resultsSection.style.display = "block";
+    scrollToResults();
+  }
+  function showEmpty(title, msg) {
+    resultsCount.textContent = "0 間";
+    resultsSub.innerHTML = "";
+    cardList.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><h3>' + esc(title) + "</h3><p>" + esc(msg) + "</p></div>";
+    resultsSection.style.display = "block";
   }
 
-searchBtn.disabled = true;
-statusEl.textContent = "查詢中…";
+  function render() {
+    if (!lastCtx) return;
+    var c = lastCtx, key = sortBy.value;
+    var list = lastHotels.slice();
+    var cmp = {
+      "price": function (a, b) { return (a.hotelMinCharge || 9e9) - (b.hotelMinCharge || 9e9); },
+      "price-desc": function (a, b) { return (b.hotelMinCharge || 0) - (a.hotelMinCharge || 0); },
+      "rating": function (a, b) { return (b.reviewAverage || 0) - (a.reviewAverage || 0) || (b.reviewCount || 0) - (a.reviewCount || 0); },
+      "reviews": function (a, b) { return (b.reviewCount || 0) - (a.reviewCount || 0); }
+    }[key];
+    list.sort(cmp);
+    var cheapest = lastHotels.reduce(function (m, h) { return h.hotelMinCharge && (!m || h.hotelMinCharge < m.hotelMinCharge) ? h : m; }, null);
 
-var params = new URLSearchParams({
-  checkinDate: checkin,
-  checkoutDate: checkout,
-  roomNum: rooms,
-  adultNum: adults,
-  hits: 30,
-  responseType: "large"
-});
-  params.set("largeClassCode", selectedArea.largeClassCode);
-  params.set("middleClassCode", selectedArea.middleClassCode);
-  params.set("smallClassCode", selectedArea.smallClassCode);
-  if (selectedArea.detailClassCode) params.set("detailClassCode", selectedArea.detailClassCode);
-  if (squeeze.length) params.set("squeezeCondition", squeeze.join(","));
-  if (Number(children) > 0) params.set("upClassNum", children);
-  if (affId) params.set("affiliateId", affId);
-  if (minPrice) params.set("minCharge", minPrice);
-  if (maxPrice) params.set("maxCharge", maxPrice);
-var url = WORKER_BASE + "/vacant-hotel-search?" + params.toString();
-
-fetch(url).then(function (r) { return r.json(); }).then(function (data) {
-searchBtn.disabled = false;
-if (data.error) {
-statusEl.className = "status error";
-statusEl.textContent = "查詢失敗：" + (data.error_description || data.error);
-return;
-}
-var hotels = (data.hotels || []).map(function (h) {
-var basic = h.hotel[0].hotelBasicInfo; var roomBlock = h.hotel.find(function (b) { return b.roomInfo; }); var reserveUrl = null; if (roomBlock && roomBlock.roomInfo && roomBlock.roomInfo[0] && roomBlock.roomInfo[0].roomBasicInfo) { reserveUrl = roomBlock.roomInfo[0].roomBasicInfo.reserveUrl; } basic._reserveUrl = reserveUrl; return basic;
-});
-  if (minStar) {
-    hotels = hotels.filter(function (h) { return (h.reviewAverage || 0) >= Number(minStar); });
+    var html = list.map(function (h, idx) {
+      var name = norm(h.hotelName), addr = norm((h.address1 || "") + (h.address2 || ""));
+      var img = safeUrl(h.hotelImageUrl || h.hotelThumbnailUrl);
+      var isCheap = h === cheapest;
+      var priceHtml = h.hotelMinCharge ? yen(h.hotelMinCharge) : "洽詢";
+      var total = h.hotelMinCharge ? h.hotelMinCharge * c.nights * c.adults : 0;
+      var review = h.reviewAverage ? '<span class="review"><span class="score">★ ' + Number(h.reviewAverage).toFixed(2) + '</span><span class="cnt">' + Number(h.reviewCount || 0).toLocaleString() + " 則評論</span></span>" : "";
+      var station = h.nearestStation ? '<span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>' + esc(norm(h.nearestStation)) + "站</span>" : "";
+      var access = h.access ? '<p class="access">' + esc(norm(h.access)) + "</p>" : "";
+      var bUrl = bookingUrl(name, c.areaLabel, c.checkin, c.checkout, c.adults, c.rooms, c.children, "");
+      var rUrl = safeUrl(h._reserveUrl || h.hotelInformationUrl) || "#";
+      return '<article class="hotel-card' + (isCheap ? " cheapest" : "") + '">' +
+        (isCheap ? '<div class="stamp">本次最低價</div>' : "") +
+        '<div class="img-wrap' + (img ? "" : " noimg") + '">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy" onerror="var p=this.parentNode;p.classList.add(\'noimg\');this.remove()">' : "") + '<span class="rank">#' + (idx + 1) + "</span></div>" +
+        '<div class="hotel-info">' +
+          "<h3>" + esc(name) + "</h3>" +
+          '<div class="addr">' + esc(addr) + '<a class="map-link" href="' + mapUrl(name, addr) + '" target="_blank" rel="noopener">地圖 ↗</a></div>' +
+          '<div class="meta-row">' + review + station + "</div>" + access +
+        "</div>" +
+        '<div class="hotel-actions">' +
+          '<div class="price-wrap"><div class="price">' + priceHtml + '<br><small>每人一晚起</small></div>' +
+          (total ? '<div class="price-note">' + c.nights + " 晚 × " + c.adults + " 人 粗估<br><b>" + yen(total) + "</b> 起</div>" : "") + "</div>" +
+          '<div class="link-row">' +
+            '<a class="link-rakuten" href="' + esc(rUrl) + '" target="_blank" rel="noopener">樂天訂房</a>' +
+            '<a class="link-booking" href="' + esc(bUrl) + '" target="_blank" rel="noopener">查看 Booking</a>' +
+          "</div>" +
+        "</div>" +
+      "</article>";
+    }).join("");
+    cardList.innerHTML = html;
   }
-if (!hotels.length) {
-statusEl.textContent = "此條件下沒有查到空房，試試放寬預算或更換日期。";
-return;
-}
-hotels.sort(function (a, b) { return (a.hotelMinCharge || 0) - (b.hotelMinCharge || 0); });
+  sortBy.addEventListener("change", render);
 
-statusEl.textContent = "";
-resultsCount.textContent = hotels.length + " 間符合條件";
-cardList.innerHTML = "";
+  function doSearch() {
+    var rooms = $("rooms").value || "1";
+    var adults = $("adults").value || "2";
+    var children = $("children").value || "0";
+    var checkin = checkinEl.value, checkout = checkoutEl.value;
+    var minPrice = $("minPrice").value, maxPrice = $("maxPrice").value;
+    var minStar = $("minStar").value;
+    var squeeze = [];
+    [["sqKinen", "kinen"], ["sqInternet", "internet"], ["sqDaiyoku", "daiyoku"], ["sqOnsen", "onsen"], ["sqBreakfast", "breakfast"], ["sqDinner", "dinner"]].forEach(function (p) {
+      if ($(p[0]).checked) squeeze.push(p[1]);
+    });
 
-hotels.forEach(function (h, idx) {
-var card = document.createElement("div");
-card.className = "hotel-card" + (idx === 0 ? " cheapest" : "");
+    statusEl.className = "status"; statusEl.textContent = "";
+    if (!checkin || !checkout) return showError("請選擇入住與退房日期。");
+    var nights = nightsBetween(checkin, checkout);
+    if (nights < 1) return showError("退房日期需晚於入住日期。");
+    if (!selectedArea) { showError("請從建議清單中選擇地區。"); areaInput.focus(); return; }
+    if (minPrice && maxPrice && +minPrice > +maxPrice) return showError("最低價不能高於最高價。");
 
-var stamp = idx === 0 ? '<div class="stamp">本次最低價</div>' : "";
-var img = h.hotelImageUrl || h.hotelThumbnailUrl || "";
-var price = h.hotelMinCharge ? ("¥" + h.hotelMinCharge.toLocaleString()) : "洽詢";
-var review = h.reviewAverage ? ("★ " + h.reviewAverage + "（" + (h.reviewCount || 0) + " 則評論）") : "";
-var addr = (h.address1 || "") + (h.address2 || "");
+    searchBtn.disabled = true;
+    searchBtn.textContent = "查詢中…";
+    showSkeleton();
 
-var bUrl = bookingUrl(h.hotelName, (selectedArea ? selectedArea.label : ""), checkin, checkout, adults, rooms, children, bookingAid);
+    var params = new URLSearchParams({ checkinDate: checkin, checkoutDate: checkout, roomNum: rooms, adultNum: adults, hits: 30, responseType: "large" });
+    params.set("largeClassCode", selectedArea.largeClassCode);
+    params.set("middleClassCode", selectedArea.middleClassCode);
+    params.set("smallClassCode", selectedArea.smallClassCode);
+    if (selectedArea.detailClassCode) params.set("detailClassCode", selectedArea.detailClassCode);
+    if (squeeze.length) params.set("squeezeCondition", squeeze.join(","));
+    if (Number(children) > 0) params.set("upClassNum", children);
+    if (minPrice) params.set("minCharge", minPrice);
+    if (maxPrice) params.set("maxCharge", maxPrice);
 
-card.innerHTML =
-stamp +
-'<img src="' + img + '" alt="' + h.hotelName + '" loading="lazy">' +
-'<div class="hotel-info">' +
-'<h3>' + h.hotelName + '</h3>' +
-'<div class="addr">' + addr + '</div>' +
-'<div class="review">' + review + '</div>' +
-'</div>' +
-'<div class="hotel-actions">' +
-'<div class="price">' + price + '<br><small>每人一晚起</small></div>' +
-'<div class="link-row">' +
-'<a class="link-rakuten" href="' + (h._reserveUrl || h.hotelInformationUrl) + '" target="_blank" rel="noopener">樂天訂房</a>' +
-'<a class="link-booking" href="' + bUrl + '" target="_blank" rel="noopener">查看 Booking</a>' +
-'</div>' +
-'</div>';
+    function done() { searchBtn.disabled = false; searchBtn.textContent = "查詢即時空房"; }
 
-cardList.appendChild(card);
-});
+    fetch(WORKER_BASE + "/vacant-hotel-search?" + params.toString()).then(function (r) { return r.json(); }).then(function (data) {
+      done();
+      if (data.error) {
+        if (data.error === "not_found") return showEmpty("此條件下沒有空房", "試試放寬預算、調整日期，或改選鄰近地區。");
+        resultsSection.style.display = "none";
+        return showError("查詢失敗：" + (data.error_description || data.message || data.error));
+      }
+      var hotels = (data.hotels || []).map(function (h) {
+        var basic = h.hotel[0].hotelBasicInfo;
+        var roomBlock = h.hotel.find(function (b) { return b.roomInfo; });
+        var reserveUrl = null;
+        if (roomBlock && roomBlock.roomInfo && roomBlock.roomInfo[0] && roomBlock.roomInfo[0].roomBasicInfo) reserveUrl = roomBlock.roomInfo[0].roomBasicInfo.reserveUrl;
+        basic._reserveUrl = reserveUrl;
+        return basic;
+      });
+      if (minStar) hotels = hotels.filter(function (h) { return (h.reviewAverage || 0) >= Number(minStar); });
+      if (!hotels.length) return showEmpty("此條件下沒有空房", "試試放寬預算、星等或設施條件，或更換日期。");
 
-resultsSection.style.display = "block";
-}).catch(function (err) {
-searchBtn.disabled = false;
-statusEl.className = "status error";
-statusEl.textContent = "連線失敗，請稍後再試。（" + err.message + "）";
-});
-});
-})();
-</script>
-
-<script>
-/* ---- UI enhancements (design v2) ---- */
-(function(){
-  var input=document.getElementById('areaInput');
-  document.querySelectorAll('#quickAreas button').forEach(function(b){
-    b.addEventListener('click',function(){input.value=b.textContent;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));});
+      lastHotels = hotels;
+      lastCtx = { checkin: checkin, checkout: checkout, nights: nights, adults: +adults, rooms: rooms, children: children, areaLabel: selectedArea.label };
+      var prices = hotels.map(function (h) { return h.hotelMinCharge; }).filter(Boolean);
+      resultsCount.textContent = hotels.length + " 間符合條件";
+      resultsSub.innerHTML = "<span><b>" + esc(shortArea()) + "</b></span><span>" + esc(mdw(checkin)) + " → " + esc(mdw(checkout)) + "・" + nights + " 晚</span><span>" + esc(adults) + " 位成人" + (+children ? "・" + esc(children) + " 位孩童" : "") + "・" + esc(rooms) + " 間房</span>" +
+        (prices.length ? "<span>價格區間 <b>" + yen(Math.min.apply(null, prices)) + " – " + yen(Math.max.apply(null, prices)) + "</b></span>" : "");
+      render();
+      resultsSection.style.display = "block";
+    }).catch(function (err) {
+      done();
+      resultsSection.style.display = "none";
+      showError("連線失敗，請稍後再試。（" + err.message + "）");
+    });
+  }
+  searchBtn.addEventListener("click", doSearch);
+  ["minPrice", "maxPrice"].forEach(function (id) {
+    $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(); });
   });
-  var rs=document.getElementById('resultsSection');
-  new MutationObserver(function(){
-    if(rs.style.display==='block'){var r=rs.getBoundingClientRect();if(r.top>window.innerHeight*0.6)rs.scrollIntoView({behavior:'smooth',block:'start'});}
-  }).observe(rs,{attributes:true,attributeFilter:['style']});
 })();
 </script>
 </body>
