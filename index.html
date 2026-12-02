@@ -530,6 +530,8 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
     return v.replace(/\s{2,}/g, " ").trim();
   }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  // 樂天偶有 ¥1 之類的佔位價，低於 ¥500 視為無效，改顯示「見訂房頁」
+  function priceOf(h) { var v = Number(h.hotelMinCharge) || 0; return v >= 500 ? v : 0; }
   function yen(n) { return "¥" + Number(n).toLocaleString("ja-JP"); }
   function fmt(d) {
     var y = d.getFullYear(), m = ("0" + (d.getMonth() + 1)).slice(-2), dd = ("0" + d.getDate()).slice(-2);
@@ -776,20 +778,21 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
     var c = lastCtx, key = sortBy.value;
     var list = lastHotels.slice();
     var cmp = {
-      "price": function (a, b) { return (a.hotelMinCharge || 9e9) - (b.hotelMinCharge || 9e9); },
-      "price-desc": function (a, b) { return (b.hotelMinCharge || 0) - (a.hotelMinCharge || 0); },
+      "price": function (a, b) { return (priceOf(a) || 9e9) - (priceOf(b) || 9e9); },
+      "price-desc": function (a, b) { return priceOf(b) - priceOf(a); },
       "rating": function (a, b) { return (b.reviewAverage || 0) - (a.reviewAverage || 0) || (b.reviewCount || 0) - (a.reviewCount || 0); },
       "reviews": function (a, b) { return (b.reviewCount || 0) - (a.reviewCount || 0); }
     }[key];
     list.sort(cmp);
-    var cheapest = lastHotels.reduce(function (m, h) { return h.hotelMinCharge && (!m || h.hotelMinCharge < m.hotelMinCharge) ? h : m; }, null);
+    var cheapest = lastHotels.reduce(function (m, h) { return priceOf(h) && (!m || priceOf(h) < priceOf(m)) ? h : m; }, null);
 
     var html = list.map(function (h, idx) {
       var name = norm(h.hotelName), addr = norm((h.address1 || "") + (h.address2 || ""));
       var img = safeUrl(h.hotelImageUrl || h.hotelThumbnailUrl);
       var isCheap = h === cheapest;
-      var priceHtml = h.hotelMinCharge ? yen(h.hotelMinCharge) : "洽詢";
-      var total = h.hotelMinCharge ? h.hotelMinCharge * c.nights * c.adults : 0;
+      var pv = priceOf(h);
+      var priceHtml = pv ? yen(pv) : '<span style="font-size:20px">見訂房頁</span>';
+      var total = pv ? pv * c.nights * c.adults : 0;
       var review = h.reviewAverage ? '<span class="review"><span class="score">★ ' + Number(h.reviewAverage).toFixed(2) + '</span><span class="cnt">' + Number(h.reviewCount || 0).toLocaleString() + " 則評論</span></span>" : "";
       var station = h.nearestStation ? '<span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>' + esc(norm(h.nearestStation)) + "站</span>" : "";
       var access = h.access ? '<p class="access">' + esc(norm(h.access)) + "</p>" : "";
@@ -804,7 +807,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
           '<div class="meta-row">' + review + station + "</div>" + access +
         "</div>" +
         '<div class="hotel-actions">' +
-          '<div class="price-wrap"><div class="price">' + priceHtml + '<br><small>每人一晚起</small></div>' +
+          '<div class="price-wrap"><div class="price">' + priceHtml + (pv ? '<br><small>每人一晚起</small>' : '') + '</div>' +
           (total ? '<div class="price-note">' + c.nights + " 晚 × " + c.adults + " 人 粗估<br><b>" + yen(total) + "</b> 起</div>" : "") + "</div>" +
           '<div class="link-row">' +
             '<a class="link-rakuten" href="' + esc(rUrl) + '" target="_blank" rel="noopener">樂天訂房</a>' +
@@ -872,7 +875,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 
       lastHotels = hotels;
       lastCtx = { checkin: checkin, checkout: checkout, nights: nights, adults: +adults, rooms: rooms, children: children, areaLabel: selectedArea.label };
-      var prices = hotels.map(function (h) { return h.hotelMinCharge; }).filter(Boolean);
+      var prices = hotels.map(priceOf).filter(Boolean);
       resultsCount.textContent = hotels.length + " 間符合條件";
       resultsSub.innerHTML = "<span><b>" + esc(shortArea()) + "</b></span><span>" + esc(mdw(checkin)) + " → " + esc(mdw(checkout)) + "・" + nights + " 晚</span><span>" + esc(adults) + " 位成人" + (+children ? "・" + esc(children) + " 位孩童" : "") + "・" + esc(rooms) + " 間房</span>" +
         (prices.length ? "<span>價格區間 <b>" + yen(Math.min.apply(null, prices)) + " – " + yen(Math.max.apply(null, prices)) + "</b></span>" : "");
