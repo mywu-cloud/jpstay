@@ -203,6 +203,8 @@ details.panel > .field-grid:last-child{margin-bottom:22px}
 .link-rakuten::after{content:"→";transition:transform .15s}
 .link-rakuten:hover::after{transform:translateX(3px)}
 .link-booking{border:1.5px solid var(--line);color:var(--ink);background:var(--field)}
+.link-zh{height:auto!important;padding:2px 0!important;font-size:12.5px!important;font-weight:600!important;color:var(--accent)!important;background:none!important;box-shadow:none!important}
+.link-zh:hover{text-decoration:underline!important}
 .link-booking:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ---------- Footer ---------- */
@@ -259,6 +261,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
   .price{font-size:26px;display:flex;align-items:baseline;gap:8px}
   .price br{display:none}
   .link-row{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .link-zh{grid-column:1/-1}
   footer{padding:0 12px 44px}
   footer .note{padding:14px 16px 14px 46px;font-size:13px}
   footer .note::before{left:14px;top:15px}
@@ -508,7 +511,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 <footer>
 <div class="note">
 價格資料即時來自樂天旅行官方 API，僅供參考，實際金額與空房狀況以樂天／Booking.com 結帳頁面為準。
-本工具不會抓取或顯示 Booking.com 的即時房價（避免違反其比價相關使用條款），「查看 Booking.com」按鈕僅導向其官網搜尋結果頁，由你自行比較。
+本工具不會抓取或顯示 Booking.com 的即時房價（避免違反其比價相關使用條款），「查看 Booking.com」按鈕僅導向其官網搜尋結果頁，由你自行比較。<br>「樂天頁面中文版」透過 Google 翻譯即時翻成繁體中文，為機器翻譯僅供閱讀參考；方案內容、取消規定以日文原頁為準，翻譯頁面若無法登入或付款，請改按「樂天訂房」在原頁完成預訂。
 </div>
 <div class="footer-bar"><span><b>旅宿 JAPAN STAY</b>・日本住宿比價</span><span><a href="https://jptour.pages.dev" target="_blank" rel="noopener">日本旅遊情報站</a> ・ <a href="https://github.com/mywu-cloud/jpstay" target="_blank" rel="noopener">GitHub</a></span></div>
 </footer>
@@ -777,6 +780,13 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
     if (Number(children) > 0) params.set("group_children", children);
     return "https://www.booking.com/searchresults.html?" + params.toString();
   }
+  // 樂天官網只有日文；透過 Google 翻譯代理開啟同一間飯店的方案列表（帶入日期、房數、人數），整頁翻成繁體中文
+  function zhUrl(hotelNo, c) {
+    var a = c.checkin.split("-"), b = c.checkout.split("-");
+    var q = new URLSearchParams({ f_nen1: a[0], f_tuki1: +a[1], f_hi1: +a[2], f_nen2: b[0], f_tuki2: +b[1], f_hi2: +b[2], f_heya_su: c.rooms, f_otona_su: c.adults,
+      _x_tr_sl: "ja", _x_tr_tl: "zh-TW", _x_tr_hl: "zh-TW", _x_tr_pto: "wapp" });
+    return "https://hotel-travel-rakuten-co-jp.translate.goog/hotelinfo/plan/" + encodeURIComponent(hotelNo) + "?" + q.toString();
+  }
   function mapUrl(name, addr) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + addr);
   }
@@ -840,6 +850,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
           '<div class="link-row">' +
             '<a class="link-rakuten" href="' + esc(rUrl) + '" target="_blank" rel="noopener">樂天訂房</a>' +
             '<a class="link-booking" href="' + esc(bUrl) + '" target="_blank" rel="noopener">查看 Booking</a>' +
+            (h.hotelNo ? '<a class="link-zh" href="' + esc(zhUrl(h.hotelNo, c)) + '" target="_blank" rel="noopener" title="以 Google 翻譯開啟樂天頁面（繁體中文）">文A 樂天頁面中文版 ↗</a>' : "") +
           "</div>" +
         "</div>" +
       "</article>";
