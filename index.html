@@ -583,6 +583,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
             small.detailClasses.forEach(function (detail) {
               leafs.push({
                 label: detail.detailClassName + "（" + small.smallClassName + "・" + middle.middleClassName + "）",
+                names: [detail.detailClassName, small.smallClassName], pref: middle.middleClassName,
                 largeClassCode: large.largeClassCode, middleClassCode: middle.middleClassCode,
                 smallClassCode: small.smallClassCode, detailClassCode: detail.detailClassCode
               });
@@ -590,6 +591,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
           } else {
             leafs.push({
               label: small.smallClassName + "（" + middle.middleClassName + "）",
+              names: [small.smallClassName], pref: middle.middleClassName,
               largeClassCode: large.largeClassCode, middleClassCode: middle.middleClassCode,
               smallClassCode: small.smallClassCode, detailClassCode: null
             });
@@ -617,9 +619,28 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
     return esc(label.slice(0, i)) + "<mark>" + esc(label.slice(i, i + q.length)) + "</mark>" + esc(label.slice(i + q.length));
   }
   var currentMatches = [];
+  // 台灣常用繁體字 → 日文漢字（樂天地名用日文寫法，如 心齋橋→心斎橋、澀谷→渋谷）
+  var KANJI = {"繩":"縄","縣":"県","齋":"斎","澀":"渋","濱":"浜","櫻":"桜","廣":"広","驛":"駅","關":"関","邊":"辺","縣":"県","區":"区","國":"国","鄉":"郷","澤":"沢","嶋":"島","嶌":"島","條":"条","與":"与","黑":"黒","惠":"恵","壽":"寿","戶":"戸","寶":"宝","豐":"豊","龍":"竜","圓":"円","團":"団","鐵":"鉄","萬":"万","灣":"湾","瀨":"瀬","淺":"浅","輕":"軽","兒":"児","藏":"蔵","雙":"双","讚":"讃","彌":"弥","樂":"楽","價":"価","莊":"荘","臺":"台","徑":"径","濟":"済","瀧":"滝","榮":"栄","營":"営","橫":"横","德":"徳","乘":"乗","單":"単","晝":"昼","圖":"図","學":"学","氣":"気","變":"変","讀":"読","實":"実","會":"会","對":"対","畫":"画","兩":"両","滿":"満","專":"専","雜":"雑","舊":"旧","當":"当","禮":"礼","廳":"庁","邨":"村","鹽":"塩","靜":"静","奧":"奥","麥":"麦","發":"発","髙":"高","溫":"温"};
+  // 樂天以假名書寫的常見地名
+  var ALIAS = { "難波": "なんば", "薄野": "すすきの", "二世谷": "ニセコ", "新雪谷": "ニセコ", "富良野": "富良野", "台場": "お台場" };
+  function toJp(q) { Object.keys(ALIAS).forEach(function (k) { if (q.indexOf(k) !== -1 && ALIAS[k] !== k) q = q.split(k).join(ALIAS[k]); }); return q.replace(/[\u3400-\u9fff]/g, function (c) { return KANJI[c] || c; }); }
+  // 依相關度排序：地名開頭符合 > 都道府県開頭符合 > 地名包含 > 只有都道府県包含（避免「京都」被「東京都」擠掉）
+  function score(l, q) {
+    var best = 99;
+    l.names.forEach(function (n, k) { var i = n.indexOf(q); if (i === 0) best = Math.min(best, k); else if (i > 0) best = Math.min(best, 20 + k); });
+    var pi = l.pref.indexOf(q);
+    if (pi === 0) best = Math.min(best, 10); else if (pi > 0) best = Math.min(best, 40);
+    if (best === 99 && l.label.indexOf(q) !== -1) best = 50;
+    return best;
+  }
   function renderSuggestions(query) {
     if (!query) { closeSuggestions(); return; }
-    currentMatches = AREA_LEAFS.filter(function (l) { return l.label.indexOf(query) !== -1; }).slice(0, 8);
+    var q = toJp(query);
+    currentMatches = AREA_LEAFS.map(function (l, i) { return { l: l, s: Math.min(score(l, q), score(l, query)), i: i }; })
+      .filter(function (x) { return x.s < 99; })
+      .sort(function (a, b) { return a.s - b.s || a.i - b.i; })
+      .slice(0, 10).map(function (x) { return x.l; });
+    if (currentMatches.length && currentMatches[0].label.indexOf(query) === -1) query = q;
     if (!currentMatches.length) {
       areaSuggestions.innerHTML = AREA_LEAFS.length ? '<div style="cursor:default;color:var(--ink-mute)">找不到「' + esc(query) + '」，試試其他地名（可用日文漢字，如：心斎橋）</div>' : "";
       areaSuggestions.classList.toggle("open", !!AREA_LEAFS.length);
@@ -649,8 +670,11 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
   areaInput.setAttribute("aria-expanded", "false");
   areaInput.addEventListener("input", function () { selectedArea = null; setHint(); renderSuggestions(areaInput.value.trim()); });
   areaInput.addEventListener("focus", function () { if (!selectedArea && areaInput.value.trim()) renderSuggestions(areaInput.value.trim()); });
+  areaInput.addEventListener("compositionend", function () { selectedArea = null; setHint(); renderSuggestions(areaInput.value.trim()); });
   areaInput.addEventListener("blur", function () { setTimeout(closeSuggestions, 80); });
   areaInput.addEventListener("keydown", function (e) {
+    // 注音／拼音輸入法選字時按的 Enter 不算數，避免誤觸查詢或誤選
+    if (e.isComposing || e.keyCode === 229) return;
     var n = currentMatches.length;
     if (!areaSuggestions.classList.contains("open") || !n) { if (e.key === "Enter") { e.preventDefault(); doSearch(); } return; }
     if (e.key === "ArrowDown") { e.preventDefault(); setActive((activeIdx + 1) % n); }
