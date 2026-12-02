@@ -857,7 +857,12 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
     }).join("");
     cardList.innerHTML = html;
   }
-  sortBy.addEventListener("change", render);
+  // 取回哪 30 間由樂天端排序決定：切到「價格 高→低」要改抓最貴的 30 間，切回其他排序則改抓最便宜的 30 間
+  var lastFetchSort = null;
+  function fetchSort() { return sortBy.value === "price-desc" ? "-roomCharge" : "+roomCharge"; }
+  sortBy.addEventListener("change", function () {
+    if (lastCtx && fetchSort() !== lastFetchSort) doSearch(); else render();
+  });
 
   function doSearch() {
     var rooms = $("rooms").value || "1";
@@ -884,7 +889,8 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 
     var params = new URLSearchParams({ checkinDate: checkin, checkoutDate: checkout, roomNum: rooms, adultNum: adults, hits: 30, responseType: "large" });
     // 請樂天依房價由低到高回傳：符合條件的飯店超過 30 間時，確保拿到的是最便宜的 30 間，且每間附上最便宜的方案
-    params.set("sort", sortBy.value === "price-desc" ? "-roomCharge" : "+roomCharge");
+    var fs = fetchSort();
+    params.set("sort", fs);
     params.set("largeClassCode", selectedArea.largeClassCode);
     params.set("middleClassCode", selectedArea.middleClassCode);
     params.set("smallClassCode", selectedArea.smallClassCode);
@@ -934,10 +940,11 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
       if (!hotels.length) return showEmpty("此條件下沒有空房", "試試放寬預算、星等或設施條件，或更換日期。");
 
       lastHotels = hotels;
+      lastFetchSort = fs;
       lastCtx = { checkin: checkin, checkout: checkout, nights: nights, adults: +adults, rooms: rooms, children: children, areaLabel: selectedArea.label };
       var prices = hotels.map(priceOf).filter(Boolean);
       var totalRec = (data.pagingInfo && data.pagingInfo.recordCount) || hotels.length;
-      resultsCount.textContent = totalRec > hotels.length ? "共 " + totalRec + " 間，顯示" + (sortBy.value === "price-desc" ? "最高價" : "最便宜") + " " + hotels.length + " 間" : hotels.length + " 間符合條件";
+      resultsCount.textContent = totalRec > hotels.length ? "共 " + totalRec + " 間，顯示" + (fs === "-roomCharge" ? "最貴" : "最便宜") + "的 " + hotels.length + " 間" : hotels.length + " 間符合條件";
       resultsSub.innerHTML = "<span><b>" + esc(shortArea()) + "</b></span><span>" + esc(mdw(checkin)) + " → " + esc(mdw(checkout)) + "・" + nights + " 晚</span><span>" + esc(adults) + " 位成人" + (+children ? "・" + esc(children) + " 位孩童" : "") + "・" + esc(rooms) + " 間房</span>" +
         (prices.length ? "<span>價格區間 <b>" + yen(Math.min.apply(null, prices)) + " – " + yen(Math.max.apply(null, prices)) + "</b></span>" : "");
       render();
