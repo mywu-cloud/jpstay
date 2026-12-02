@@ -883,6 +883,8 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
     showSkeleton();
 
     var params = new URLSearchParams({ checkinDate: checkin, checkoutDate: checkout, roomNum: rooms, adultNum: adults, hits: 30, responseType: "large" });
+    // 請樂天依房價由低到高回傳：符合條件的飯店超過 30 間時，確保拿到的是最便宜的 30 間，且每間附上最便宜的方案
+    params.set("sort", sortBy.value === "price-desc" ? "-roomCharge" : "+roomCharge");
     params.set("largeClassCode", selectedArea.largeClassCode);
     params.set("middleClassCode", selectedArea.middleClassCode);
     params.set("smallClassCode", selectedArea.smallClassCode);
@@ -934,7 +936,8 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
       lastHotels = hotels;
       lastCtx = { checkin: checkin, checkout: checkout, nights: nights, adults: +adults, rooms: rooms, children: children, areaLabel: selectedArea.label };
       var prices = hotels.map(priceOf).filter(Boolean);
-      resultsCount.textContent = hotels.length + " 間符合條件";
+      var totalRec = (data.pagingInfo && data.pagingInfo.recordCount) || hotels.length;
+      resultsCount.textContent = totalRec > hotels.length ? "共 " + totalRec + " 間，顯示" + (sortBy.value === "price-desc" ? "最高價" : "最便宜") + " " + hotels.length + " 間" : hotels.length + " 間符合條件";
       resultsSub.innerHTML = "<span><b>" + esc(shortArea()) + "</b></span><span>" + esc(mdw(checkin)) + " → " + esc(mdw(checkout)) + "・" + nights + " 晚</span><span>" + esc(adults) + " 位成人" + (+children ? "・" + esc(children) + " 位孩童" : "") + "・" + esc(rooms) + " 間房</span>" +
         (prices.length ? "<span>價格區間 <b>" + yen(Math.min.apply(null, prices)) + " – " + yen(Math.max.apply(null, prices)) + "</b></span>" : "");
       render();
