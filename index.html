@@ -889,8 +889,10 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
     if (selectedArea.detailClassCode) params.set("detailClassCode", selectedArea.detailClassCode);
     if (squeeze.length) params.set("squeezeCondition", squeeze.join(","));
     if (Number(children) > 0) params.set("upClassNum", children);
-    if (minPrice) params.set("minCharge", minPrice);
-    if (maxPrice) params.set("maxCharge", maxPrice);
+    // 樂天的 minCharge／maxCharge 是「每間房一晚的合計金額」，畫面上填的是每人一晚，需乘上每間房人數
+    var perRoom = Math.max(1, Math.round(+adults / Math.max(1, +rooms)));
+    if (minPrice) params.set("minCharge", Math.floor(+minPrice * perRoom));
+    if (maxPrice) params.set("maxCharge", Math.ceil(+maxPrice * perRoom));
 
     function done() { searchBtn.disabled = false; searchBtn.textContent = "查詢即時空房"; }
 
