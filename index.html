@@ -859,7 +859,26 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
   }
   // 取回哪 30 間由樂天端排序決定：切到「價格 高→低」要改抓最貴的 30 間，切回其他排序則改抓最便宜的 30 間
   var lastFetchSort = null;
-  function fetchSort() { return sortBy.value === "price-desc" ? "-roomCharge" : "+roomCharge"; }
+  // 樂天 API 只能依價格排序；評價、評論數排序需把該地區全部飯店分頁取回（最多 10 頁 × 30 間）再在瀏覽器排序
+  function fetchSort() { var v = sortBy.value; return v === "price-desc" ? "-roomCharge" : (v === "rating" || v === "reviews") ? "all" : "+roomCharge"; }
+  var MAX_PAGES = 10;
+  function loadPages(params, all) {
+    function get(pg) { params.set("page", pg); return fetch(WORKER_BASE + "/vacant-hotel-search?" + params.toString()).then(function (r) { return r.json(); }); }
+    return get(1).then(function (first) {
+      if (!all || first.error || !first.pagingInfo || first.pagingInfo.pageCount <= 1) return first;
+      var pages = Math.min(first.pagingInfo.pageCount, MAX_PAGES), acc = (first.hotels || []).slice(), p = 2;
+      function next() {
+        if (p > pages) { first.hotels = acc; first._capped = first.pagingInfo.pageCount > pages; return first; }
+        resultsCount.textContent = "取回全部飯店中… " + p + "／" + pages;
+        // 樂天 API 建議每秒 1 次以內，分頁之間稍等
+        return new Promise(function (r) { setTimeout(r, 1100); }).then(function () { return get(p); }).then(function (d) {
+          if (d && d.hotels) acc = acc.concat(d.hotels);
+          p++; return next();
+        });
+      }
+      return next();
+    });
+  }
   sortBy.addEventListener("change", function () {
     if (lastCtx && fetchSort() !== lastFetchSort) doSearch(); else render();
   });
@@ -890,7 +909,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
     var params = new URLSearchParams({ checkinDate: checkin, checkoutDate: checkout, roomNum: rooms, adultNum: adults, hits: 30, responseType: "large" });
     // 請樂天依房價由低到高回傳：符合條件的飯店超過 30 間時，確保拿到的是最便宜的 30 間，且每間附上最便宜的方案
     var fs = fetchSort();
-    params.set("sort", fs);
+    params.set("sort", fs === "all" ? "standard" : fs);
     params.set("largeClassCode", selectedArea.largeClassCode);
     params.set("middleClassCode", selectedArea.middleClassCode);
     params.set("smallClassCode", selectedArea.smallClassCode);
@@ -904,7 +923,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
 
     function done() { searchBtn.disabled = false; searchBtn.textContent = "查詢即時空房"; }
 
-    fetch(WORKER_BASE + "/vacant-hotel-search?" + params.toString()).then(function (r) { return r.json(); }).then(function (data) {
+    loadPages(params, fs === "all").then(function (data) {
       done();
       if (data.error) {
         if (data.error === "not_found") return showEmpty("此條件下沒有空房", "試試放寬預算、調整日期，或改選鄰近地區。");
@@ -944,7 +963,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
       lastCtx = { checkin: checkin, checkout: checkout, nights: nights, adults: +adults, rooms: rooms, children: children, areaLabel: selectedArea.label };
       var prices = hotels.map(priceOf).filter(Boolean);
       var totalRec = (data.pagingInfo && data.pagingInfo.recordCount) || hotels.length;
-      resultsCount.textContent = totalRec > hotels.length ? "共 " + totalRec + " 間，顯示" + (fs === "-roomCharge" ? "最貴" : "最便宜") + "的 " + hotels.length + " 間" : hotels.length + " 間符合條件";
+      resultsCount.textContent = totalRec > hotels.length ? (fs === "all" ? "共 " + totalRec + " 間，" + (data._capped ? "取回其中 " + hotels.length + " 間排序" : "已全部取回") : "共 " + totalRec + " 間，顯示" + (fs === "-roomCharge" ? "最貴" : "最便宜") + "的 " + hotels.length + " 間") : hotels.length + " 間符合條件";
       resultsSub.innerHTML = "<span><b>" + esc(shortArea()) + "</b></span><span>" + esc(mdw(checkin)) + " → " + esc(mdw(checkout)) + "・" + nights + " 晚</span><span>" + esc(adults) + " 位成人" + (+children ? "・" + esc(children) + " 位孩童" : "") + "・" + esc(rooms) + " 間房</span>" +
         (prices.length ? "<span>價格區間 <b>" + yen(Math.min.apply(null, prices)) + " – " + yen(Math.max.apply(null, prices)) + "</b></span>" : "");
       render();
