@@ -2,8 +2,10 @@
 * jpstay-api — Cloudflare Worker proxy for Rakuten Travel API + Jalan Web Service
 *
 * Keeps API secrets on the server side instead of requiring users to paste
-* them into the browser. Adds a short edge cache (15 minutes) so repeated
-* identical searches do not re-hit the upstream APIs.
+* them into the browser. Adds an edge cache so repeated identical searches do
+* not re-hit the upstream APIs: area lists are cached for 1 day, but vacancy /
+* price searches only for 2 minutes — rooms sell out and prices change, and a
+* long cache made two searches seconds apart return inconsistent results.
 *
 * Routes:
 *   GET /vacant-hotel-search   -> proxies Rakuten Travel/VacantHotelSearch/20170426 (JSON)
@@ -52,7 +54,12 @@ function jsonError(error, message, status, headers) {
         });
 }
 
-async function cachedFetch(targetUrl, headers, ctx, contentType) {
+// 空房與價格變動快，只快取 2 分鐘；地區清單幾乎不變，快取 1 天
+const CACHE_TTL = { "/area-class": 86400, "/jalan-area-search": 86400 };
+const DEFAULT_TTL = 120;
+
+async function cachedFetch(targetUrl, headers, ctx, contentType, ttl) {
+        ttl = ttl || DEFAULT_TTL;
         const cache = caches.default;
         const cacheKey = new Request(targetUrl.toString(), { method: "GET" });
         let response = await cache.match(cacheKey);
@@ -65,7 +72,7 @@ async function cachedFetch(targetUrl, headers, ctx, contentType) {
         const body = await apiResp.text();
         response = new Response(body, {
                   status: apiResp.status,
-                  headers: { "Content-Type": contentType, "Cache-Control": "public, max-age=900", ...headers },
+                  headers: { "Content-Type": contentType, "Cache-Control": "public, max-age=" + ttl, ...headers },
         });
         if (apiResp.ok) ctx.waitUntil(cache.put(cacheKey, response.clone()));
         return response;
@@ -86,7 +93,7 @@ async function handleRakuten(pathname, url, env, headers, ctx) {
         targetUrl.searchParams.set("format", "json");
         targetUrl.searchParams.set("applicationId", env.RAKUTEN_APP_ID);
         targetUrl.searchParams.set("accessKey", env.RAKUTEN_ACCESS_KEY);
-        return cachedFetch(targetUrl, headers, ctx, "application/json");
+        return cachedFetch(targetUrl, headers, ctx, "application/json", CACHE_TTL[pathname]);
 }
 
 async function handleJalan(pathname, url, env, headers, ctx) {
@@ -99,7 +106,7 @@ async function handleJalan(pathname, url, env, headers, ctx) {
                   targetUrl.searchParams.set(key, value);
         }
         targetUrl.searchParams.set("key", env.JALAN_API_KEY);
-        return cachedFetch(targetUrl, headers, ctx, "text/xml; charset=UTF-8");
+        return cachedFetch(targetUrl, headers, ctx, "text/xml; charset=UTF-8", CACHE_TTL[pathname]);
 }
 
 export default {

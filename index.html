@@ -863,7 +863,7 @@ footer .note::before{content:"i";position:absolute;left:16px;top:17px;width:22px
   function fetchSort() { var v = sortBy.value; return v === "price-desc" ? "-roomCharge" : (v === "rating" || v === "reviews") ? "all" : "+roomCharge"; }
   var MAX_PAGES = 10;
   function loadPages(params, all) {
-    function get(pg) { params.set("page", pg); return fetch(WORKER_BASE + "/vacant-hotel-search?" + params.toString()).then(function (r) { return r.json(); }); }
+    function get(pg) { params.set("page", pg); return fetch(WORKER_BASE + "/vacant-hotel-search?" + params.toString(), { cache: "no-store" }).then(function (r) { return r.json(); }); }
     return get(1).then(function (first) {
       if (!all || first.error || !first.pagingInfo || first.pagingInfo.pageCount <= 1) return first;
       var pages = Math.min(first.pagingInfo.pageCount, MAX_PAGES), acc = (first.hotels || []).slice(), p = 2;
